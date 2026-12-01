@@ -9,7 +9,7 @@ import { NavList } from "./NavList";
 
 export function Header() {
   return (
-    <header className="relative flex items-center justify-between gap-4 p-4 md:px-8 xl:px-header-gutter xl:py-10">
+    <header className="relative mx-auto flex max-w-page items-center justify-between gap-4 p-4 md:px-8 xl:px-header-gutter xl:py-10">
       <a
         href={`#${MAIN_CONTENT_ID}`}
         className="sr-only z-10 rounded bg-surface font-heading text-button font-bold focus:not-sr-only focus:absolute focus:top-2 focus:left-4 focus:px-4 focus:py-3"
