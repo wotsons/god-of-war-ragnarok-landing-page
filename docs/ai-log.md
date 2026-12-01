@@ -1,0 +1,8 @@
+# AI mistake log
+
+Mistakes made by AI during this project, how they were caught and how they were fixed.
+
+| Date       | Mistake                                                                              | How it was caught            | Fix                                          |
+| ---------- | ------------------------------------------------------------------------------------ | ---------------------------- | -------------------------------------------- |
+| 2026-12-01 | Recommended a `claude plugin install` command without checking the CLI was available | `which claude` found nothing | Connected Figma through the app's connector  |
+| 2026-12-01 | Added files after running the formatter and did not check them again                 | `format:check` on a clean copy | Formatted the files and re-ran every check |

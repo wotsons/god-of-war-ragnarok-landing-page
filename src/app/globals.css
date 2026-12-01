@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+/* Minimal tokens; the full set from SPEC.md section 4 lands in phase 1. */
+@theme {
+  --color-bg: #16161a;
+  --color-text: #ffffff;
+}

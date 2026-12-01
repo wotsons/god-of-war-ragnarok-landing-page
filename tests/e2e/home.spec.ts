@@ -1,0 +1,33 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test } from "@playwright/test";
+
+const WCAG_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
+
+test.beforeEach(async ({ page }) => {
+  await page.goto("/");
+});
+
+test("renders the page in Brazilian Portuguese", async ({ page }) => {
+  await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+});
+
+test("has no automatically detectable WCAG violations", async ({ page }) => {
+  const { violations } = await new AxeBuilder({ page })
+    .withTags(WCAG_TAGS)
+    .analyze();
+
+  expect(violations).toEqual([]);
+});
+
+test("does not scroll horizontally at 320px", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+
+  const overflow = await page.evaluate(
+    () =>
+      document.documentElement.scrollWidth -
+      document.documentElement.clientWidth,
+  );
+
+  expect(overflow).toBeLessThanOrEqual(0);
+});
