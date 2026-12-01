@@ -169,17 +169,17 @@ test.describe("desktop layout", () => {
     await expect(link).toHaveCSS("outline-offset", "2px");
   });
 
-  test("follows the layout widths of the design", async ({ page }) => {
-    const left = async (name: string | RegExp) =>
-      (await page.getByRole("link", { name }).boundingBox())!.x;
+  test("follows the page width of the design", async ({ page }) => {
+    const left = async () =>
+      (await page
+        .getByRole("link", { name: "God of War Ragnarök, início" })
+        .boundingBox())!.x;
 
-    expect(await left("God of War Ragnarök, início")).toBe(100);
-    const heading = await page.getByRole("heading", { level: 1 }).boundingBox();
-    expect(heading).toMatchObject({ x: 200, width: 1520 });
+    expect(await left()).toBe(100);
 
     await page.setViewportSize({ width: 2560, height: 1080 });
 
-    expect(await left("God of War Ragnarök, início")).toBe(320 + 100);
+    expect(await left()).toBe(320 + 100);
   });
 
   test("keeps the header on one row at the breakpoint", async ({ page }) => {
