@@ -333,7 +333,7 @@ Cada uma tem um padrão, usado caso não haja outra definição.
 | 2   | Destino de "Bastidores" e "Comunidade" | Páginas oficiais da PlayStation, links a confirmar           |
 | 3   | Destino de "Compre Agora"              | Página oficial do jogo, link a confirmar                     |
 | 4   | Destino dos botões "Saiba mais"        | Hero: âncora para heróis; armas: página oficial              |
-| 5   | Vídeo                                  | Trailer oficial no YouTube (`youtube-nocookie`), a escolher  |
+| 5   | Vídeo                                  | Definido: revelação de 2021, canal PlayStation Brasil (`x6oF3Jxu7X0`) |
 | 6   | Galeria do Reino Nórdico               | Definido: ampliar em diálogo (6.4)                           |
 | 7   | Setas com quatro cards                 | Ocultas quando tudo cabe (diferente do design)               |
 | 8   | Contraste do botão                     | Definido: texto escuro, como no design (seção 4)             |

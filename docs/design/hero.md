@@ -36,6 +36,13 @@ Coordenadas em px dentro do frame de 1920 x 885, fundo `#16161a`.
 - `public/images/fundo.png` corresponde à camada de fundo já recortada no frame (diferença média de 3/255), em opacidade total.
 - A imagem `gwal10-850x478` não faz parte deste frame.
 
+## Como o site usa
+
+- `public/images/hero-background.png` é a camada de fundo **já composta**: opacidade 10% e `luminosity` sobre `#16161a`, calculadas a partir da exportação em opacidade total (`fundo.png`, fora do git). Pesa cerca de 12 KB em WebP.
+- `public/images/hero-art-mobile.png` é um recorte de `hero-art.png` (x 380 a 2000, redimensionado para 1170 de largura).
+- A base do frame ganha um degradê para `--color-bg`, visto em `desktop.png` e ausente nesta leitura.
+- O trailer é o vídeo `x6oF3Jxu7X0` (PlayStation Brasil). O trailer da história (`gqciogn3sUc`) tem restrição de idade e não toca incorporado.
+
 ## Código de referência
 
 Saída do Figma, só como referência.
