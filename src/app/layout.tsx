@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { fontVariables } from "./fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -10,8 +11,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="pt-BR">
-      <body className="min-h-dvh bg-bg text-text antialiased">{children}</body>
+    <html lang="pt-BR" className={fontVariables}>
+      <body className="min-h-dvh bg-bg font-body text-body text-text antialiased">
+        {children}
+      </body>
     </html>
   );
 }

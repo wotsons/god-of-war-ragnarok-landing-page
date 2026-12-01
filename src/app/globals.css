@@ -1,7 +1,25 @@
 @import "tailwindcss";
+@import "../styles/tokens.css";
 
-/* Minimal tokens; the full set from SPEC.md section 4 lands in phase 1. */
-@theme {
-  --color-bg: #16161a;
-  --color-text: #ffffff;
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-text);
+    outline-offset: 2px;
+  }
+
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition: none !important;
+  }
 }

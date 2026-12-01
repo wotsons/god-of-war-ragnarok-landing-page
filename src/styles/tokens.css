@@ -1,0 +1,44 @@
+/*
+ * Design tokens (SPEC.md section 4).
+ * Fluid values interpolate between a 390px and a 1920px viewport.
+ */
+@theme {
+  /* Confirmed on the Figma "Colors" page, except surface-2 (sampled). */
+  --color-bg: #16161a;
+  --color-surface: #27272e;
+  --color-surface-2: #1f1f24;
+  --color-accent: #5092d2;
+  --color-text: #ffffff;
+
+  /* Project decisions: darker blues so white 14px text passes WCAG AA. */
+  --color-action: #3a77b3;
+  --color-action-hover: #336a9f;
+  --color-action-active: #2c5c8b;
+  /* Pressed state of accent-coloured text on the page background. */
+  --color-accent-active: #4885c0;
+
+  --text-h1: clamp(2.5rem, 2.118rem + 1.569vw, 4rem);
+  --text-h1--line-height: 0.9;
+  --text-h2: clamp(2rem, 1.745rem + 1.046vw, 3rem);
+  --text-h2--line-height: normal;
+  --text-h3: clamp(1.5rem, 1.373rem + 0.523vw, 2rem);
+  --text-h3--line-height: normal;
+  --text-button: 0.875rem;
+  --text-button--line-height: normal;
+  --text-body-m: clamp(1rem, 0.968rem + 0.131vw, 1.125rem);
+  --text-body-m--line-height: 1.6;
+  --text-body: 1rem;
+  --text-body--line-height: 1.6;
+
+  --container-content: 95rem;
+  /* Side margin of the desktop header: 32px at 1280px, 100px from 1920px. */
+  --spacing-header-gutter: clamp(2rem, 10.625vw - 6.5rem, 6.25rem);
+
+  --default-transition-duration: 150ms;
+}
+
+/* `inline` because next/font declares these variables on <html>. */
+@theme inline {
+  --font-heading: var(--font-cinzel), serif;
+  --font-body: var(--font-inter), sans-serif;
+}
