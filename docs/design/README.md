@@ -6,6 +6,12 @@ Leitura feita em 2026-12-01 via Figma MCP. Consulte este arquivo antes de gastar
 - Arquivo: cópia desse design. O link e a `fileKey` da cópia ficam em `CLAUDE.local.md`, fora do git.
 - Captura: [desktop.png](desktop.png) (1184 x 2400, reduzida de 1920 x 3893)
 
+## Leituras por seção
+
+| Seção         | Arquivo            |
+| ------------- | ------------------ |
+| Header e hero | [hero.md](hero.md) |
+
 ## Páginas
 
 | Página     | ID       | Inspecionada |
