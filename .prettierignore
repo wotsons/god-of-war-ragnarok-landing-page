@@ -3,6 +3,7 @@ out
 build
 coverage
 playwright-report
+storybook-static
 test-results
 pnpm-lock.yaml
 next-env.d.ts

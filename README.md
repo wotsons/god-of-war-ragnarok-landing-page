@@ -25,6 +25,7 @@ pnpm dev
 | `pnpm lint`      | ESLint, including strict accessibility rules |
 | `pnpm typecheck` | Route types and TypeScript                   |
 | `pnpm test`      | Unit tests                                   |
+| `pnpm storybook` | Component workshop on port 6006              |
 | `pnpm test:e2e`  | Browser and accessibility tests              |
 | `pnpm check`     | All checks, in the order CI uses             |
 
