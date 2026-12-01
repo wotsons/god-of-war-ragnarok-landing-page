@@ -11,3 +11,5 @@ Mistakes made by AI during this project, how they were caught and how they were 
 | 2026-12-01 | Assumed white button text and darkened the blue; the design uses dark text           | Reading the hero frame       | Restored `#5092d2` with dark text and updated the spec   |
 | 2026-12-01 | Reported that the design squashes the logo, judging only from a 1x export             | Reading the hero frame       | The design crops it in a 196 x 44 box; no code change    |
 | 2026-12-01 | Added a CSS Module although the Tailwind loader rule turned it into global CSS       | Layout measurements          | Excluded `*.module.css` from the Turbopack rule          |
+| 2026-12-01 | Stretched the exported artwork, already cut at the frame edge, to the node height    | Side-by-side with the Figma  | Used the file's own ratio and corrected the layout test  |
+| 2026-12-01 | Let the title run over the artwork at 1280px, with 2.5:1 contrast                    | Pixel contrast measurement   | Scaled the title with the frame from 1280px up           |

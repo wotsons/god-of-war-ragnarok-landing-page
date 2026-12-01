@@ -212,8 +212,25 @@ test.describe("layout", () => {
     const { title, art, video } = await boxes(page);
 
     expectNear(title, { x: 200, y: 238, width: 878 });
-    expectNear(art, { x: 765, y: 141, width: 1150, height: 849 });
+    expectNear(art, { x: 765, y: 141, width: 1150, height: 744 });
     expectNear(video, { x: 1224, y: 546, width: 496, height: 279 });
+  });
+
+  test("breaks the title in two lines across desktop widths", async ({
+    page,
+  }) => {
+    await page.goto("/");
+
+    for (const width of [1280, 1440, 1600]) {
+      await page.setViewportSize({ width, height: 900 });
+      const lines = await page.locator("h1").evaluate((title) => {
+        const range = document.createRange();
+        range.selectNodeContents(title);
+        return range.getClientRects().length;
+      });
+
+      expect(lines, `${width}px`).toBe(2);
+    }
   });
 
   for (const width of [390, 768, 1280]) {

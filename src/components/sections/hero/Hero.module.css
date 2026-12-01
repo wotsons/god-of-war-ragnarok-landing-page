@@ -88,7 +88,8 @@
     right: auto;
     left: calc(765 / 1920 * 100%);
     width: calc(1150 / 1920 * 100%);
-    aspect-ratio: 1150 / 849;
+    /* The file is already cut at the bottom of the frame: 1150 x 744. */
+    aspect-ratio: 2300 / 1488;
     mask-image: none;
   }
 
@@ -100,6 +101,11 @@
 
   .text {
     max-width: calc(878 / 1720 * 100%);
+  }
+
+  /* Scales with the frame, so the lines break as in the design. */
+  .title {
+    font-size: clamp(2.5rem, calc(64 / 1920 * 100vw), 4rem);
   }
 
   .description {

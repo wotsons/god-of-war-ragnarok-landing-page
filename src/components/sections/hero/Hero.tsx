@@ -20,8 +20,7 @@ const NARROW = "(max-width: 47.99rem)";
 export function Hero() {
   const wide = artProps(
     heroImages.art,
-    // Rendered width of the artwork, which is cropped on the sides.
-    "(min-width: 120rem) 1312px, (min-width: 80rem) 69vw, 66vw",
+    "(min-width: 120rem) 1150px, (min-width: 80rem) 60vw, 66vw",
   );
   const narrow = artProps(heroImages.artMobile, "100vw");
 
@@ -59,7 +58,10 @@ export function Hero() {
 
         <div className={styles.content}>
           <div className={styles.text}>
-            <h1 id="hero-title" className="font-heading text-h1 font-bold">
+            <h1
+              id="hero-title"
+              className={`${styles.title} font-heading text-h1 font-bold`}
+            >
               {heroTitle}
             </h1>
             <p className={`${styles.description} text-body-m`}>
