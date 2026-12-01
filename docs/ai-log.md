@@ -10,3 +10,4 @@ Mistakes made by AI during this project, how they were caught and how they were 
 | 2026-12-01 | Left the header stretched above 1920px and made the content 1456px wide, not 1520px  | Screenshots at 1920 and 2560 | Added a page-width token, an inner content wrapper and a test |
 | 2026-12-01 | Assumed white button text and darkened the blue; the design uses dark text           | Reading the hero frame       | Restored `#5092d2` with dark text and updated the spec   |
 | 2026-12-01 | Reported that the design squashes the logo, judging only from a 1x export             | Reading the hero frame       | The design crops it in a 196 x 44 box; no code change    |
+| 2026-12-01 | Added a CSS Module although the Tailwind loader rule turned it into global CSS       | Layout measurements          | Excluded `*.module.css` from the Turbopack rule          |
