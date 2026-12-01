@@ -10,10 +10,11 @@
   --color-accent: #5092d2;
   --color-text: #ffffff;
 
-  /* Project decisions: darker blues so white 14px text passes WCAG AA. */
-  --color-action: #3a77b3;
-  --color-action-hover: #336a9f;
-  --color-action-active: #2c5c8b;
+  /* Primary button, with `bg` as its text colour (5.5:1, as in the design). */
+  --color-action: #5092d2;
+  /* Project decisions: hover and pressed states, both above 4.5:1. */
+  --color-action-hover: #66a2dc;
+  --color-action-active: #4a89c7;
   /* Pressed state of accent-coloured text on the page background. */
   --color-accent-active: #4885c0;
 
@@ -35,6 +36,8 @@
   --container-content: 95rem;
   /* Side margin of the desktop header: 32px at 1280px, 100px from 1920px. */
   --spacing-header-gutter: clamp(2rem, 10.625vw - 6.5rem, 6.25rem);
+
+  --radius-button: 0.3125rem;
 
   --default-transition-duration: 150ms;
 }

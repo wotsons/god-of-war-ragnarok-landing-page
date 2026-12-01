@@ -8,3 +8,5 @@ Mistakes made by AI during this project, how they were caught and how they were 
 | 2026-12-01 | Added files after running the formatter and did not check them again                 | `format:check` on a clean copy | Formatted the files and re-ran every check |
 | 2026-12-01 | Ran Prettier on `SPEC.md` bypassing the ignore file, which reformatted every table   | Reading the diff               | Restored the file and re-applied only the intended lines |
 | 2026-12-01 | Left the header stretched above 1920px and made the content 1456px wide, not 1520px  | Screenshots at 1920 and 2560 | Added a page-width token, an inner content wrapper and a test |
+| 2026-12-01 | Assumed white button text and darkened the blue; the design uses dark text           | Reading the hero frame       | Restored `#5092d2` with dark text and updated the spec   |
+| 2026-12-01 | Reported that the design squashes the logo, judging only from a 1x export             | Reading the hero frame       | The design crops it in a 196 x 44 box; no code change    |
