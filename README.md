@@ -4,7 +4,7 @@ A senior front-end portfolio project: a Figma design turned into an accessible, 
 
 > Unaffiliated, non-commercial fan project. God of War and related images and trademarks belong to their owners.
 
-**Status:** phase 0 (foundation). The page is a placeholder; there is no public deployment yet.
+**Status:** phase 0 (foundation) is complete. The [deployed page](https://gow-ragnarok-six.vercel.app) is still a placeholder.
 
 ## Getting started
 
@@ -25,6 +25,7 @@ pnpm dev
 | `pnpm lint`      | ESLint, including strict accessibility rules |
 | `pnpm typecheck` | Route types and TypeScript                   |
 | `pnpm test`      | Unit tests                                   |
+| `pnpm storybook` | Component workshop on port 6006              |
 | `pnpm test:e2e`  | Browser and accessibility tests              |
 | `pnpm check`     | All checks, in the order CI uses             |
 

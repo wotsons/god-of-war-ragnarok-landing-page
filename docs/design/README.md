@@ -13,7 +13,7 @@ Leitura feita em 2026-12-01 via Figma MCP. Consulte este arquivo antes de gastar
 | Design     | `16:271` | não          |
 | Wireframe  | `0:1`    | não          |
 | Desktop    | `10:12`  | sim          |
-| Colors     | `12:159` | não          |
+| Colors     | `12:159` | sim          |
 | Typography | `16:162` | não          |
 
 ## Frame principal: `10:13` (1920 x 3893)
@@ -38,16 +38,20 @@ Componentes vistos: botão `Default` (instâncias) e `Outline` (`12:255`).
 | Paragraph GOF/medium    | Inter 400   | 18      | 1.6                              |
 | Paragraph GOF/regular   | Inter 400   | 16      | 1.6                              |
 
-A consulta de variáveis no frame `10:13` não retornou cores. Conferir a página Colors.
+A consulta de variáveis no frame `10:13` não retornou cores.
 
-## Cores amostradas da captura (não confirmadas no Figma)
+## Cores (página Colors, `12:159`)
 
-| Uso                 | Valor     |
-| ------------------- | --------- |
-| Fundo da página     | `#16161a` |
-| Card de arma        | `#27272e` |
-| Card de herói       | `#1f1f24` |
-| Botão primário      | `#5092d2` |
+Leitura feita em 2026-12-01 com uma captura da página: [colors.png](colors.png). Os valores abaixo foram conferidos nos pixels das amostras.
+
+| Estilo no Figma | Valor     | Uso no projeto    |
+| --------------- | --------- | ----------------- |
+| Black GOF 500   | `#16161a` | Fundo da página   |
+| Black GOF 400   | `#27272e` | Cards de armas    |
+| Yellow GOF 500  | `#5092d2` | Cor de destaque   |
+
+- A amostra "Yellow GOF 500" é azul (`#5092d2`), mas os rótulos dela dizem `#FFC34D`, `rgb(255, 195, 77)`. Os rótulos parecem esquecidos de outro projeto; vale a cor da amostra, que bate com o frame Desktop.
+- A página não lista o branco nem a cor dos cards de heróis (`#1f1f24`, ainda amostrada da captura).
 
 ## Lacunas
 

@@ -71,7 +71,7 @@ public/images/
 
 ### Cores
 
-Valores amostrados da captura. Confirmar na página Colors (`12:159`) antes de fechar a fase 1.
+Confirmados na página Colors (`12:159`) em 2026-12-01, exceto `--color-surface-2`, amostrado da captura. Os estados do botão e dos links são decisões deste projeto.
 
 | Token                | Valor     | Uso                                  |
 | -------------------- | --------- | ------------------------------------ |
@@ -81,6 +81,9 @@ Valores amostrados da captura. Confirmar na página Colors (`12:159`) antes de f
 | `--color-accent`     | `#5092d2` | Bordas, ornamentos, estado ativo     |
 | `--color-action`     | `#3a77b3` | Fundo do botão primário (proposto)   |
 | `--color-text`       | `#ffffff` | Texto                                |
+| `--color-action-hover`  | `#336a9f` | Hover do botão primário           |
+| `--color-action-active` | `#2c5c8b` | Clique do botão primário          |
+| `--color-accent-active` | `#4885c0` | Clique em links                   |
 
 **Contraste:** branco sobre `#5092d2` dá 3,29:1, abaixo dos 4,5:1 exigidos pelo nível AA para texto de 14 px. `--color-action` proposto fica em cerca de 4,7:1.
 

@@ -27,6 +27,10 @@ JavaScript budget for the finished page: **170 KiB gzipped**. It will be enforce
 
 ESLint 9 is reported as deprecated on install. In a trial with ESLint 10, `pnpm lint` passed on the phase 0 files, but plugins used by `eslint-config-next` do not declare support for it. A passing run on so little code is weak evidence, so the project stays on 9 until the plugins declare support.
 
+## Storybook 10.6
+
+The specification names Storybook 10.6. Version 11.0.0 was published on the day Storybook was added, so the project pins `~10.6.10`. It runs on Vite (`@storybook/nextjs-vite`) and compiles Tailwind with `@tailwindcss/vite`, while the app keeps the Turbopack loader. Installing it reports one unmet peer: `tsconfck`, a transitive dependency, declares TypeScript 5 only.
+
 ## Template defaults kept
 
 `cacheComponents`, `partialPrefetching` and the Turbopack Tailwind loader come from `create-next-app` 16.4.6. The build prerenders every route as static content.
