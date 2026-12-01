@@ -1,0 +1,134 @@
+/*
+ * Positions at 1280px and up are the design coordinates of the 1920 x 885 hero
+ * frame (docs/design/hero.md), expressed as fractions so they scale fluidly.
+ * Below that the layout is a project decision (SPEC.md sections 5 and 6.2).
+ */
+
+.section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.canvas {
+  position: relative;
+  max-width: var(--container-page);
+  margin-inline: auto;
+}
+
+/* Narrow: the cropped artwork sits behind the top of the content. */
+.art {
+  position: absolute;
+  top: 4.5rem;
+  right: 0;
+  width: 100%;
+  aspect-ratio: 1170 / 1075;
+  pointer-events: none;
+  mask-image: linear-gradient(to bottom, black 45%, transparent 90%);
+}
+
+.art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  /* Percentage padding follows the width, and so the height of the artwork. */
+  padding: calc(4.5rem + 70%) 1rem 3rem;
+}
+
+.text {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.video {
+  width: 100%;
+  max-width: 31rem;
+}
+
+@media (min-width: 48rem) {
+  /* Two columns: the artwork bleeds right to stay clear of the text. */
+  .art {
+    top: 5rem;
+    right: -10%;
+    width: 66%;
+    aspect-ratio: 2300 / 1488;
+    mask-image:
+      linear-gradient(to right, transparent, black 45%),
+      linear-gradient(to bottom, black 75%, transparent);
+    mask-composite: intersect;
+  }
+
+  .content {
+    padding: 11rem 2rem 4rem;
+  }
+
+  .text {
+    max-width: min(55%, 32rem);
+  }
+}
+
+@media (min-width: 80rem) {
+  .canvas {
+    aspect-ratio: 1920 / 885;
+  }
+
+  .art {
+    top: calc(141 / 885 * 100%);
+    right: auto;
+    left: calc(765 / 1920 * 100%);
+    width: calc(1150 / 1920 * 100%);
+    /* The file is already cut at the bottom of the frame: 1150 x 744. */
+    aspect-ratio: 2300 / 1488;
+    mask-image: none;
+  }
+
+  /* Static, so the video is positioned against the canvas. */
+  .content {
+    position: static;
+    padding: calc(238 / 1920 * 100%) 0 0 calc(200 / 1920 * 100%);
+  }
+
+  .text {
+    max-width: calc(878 / 1720 * 100%);
+  }
+
+  /* Scales with the frame, so the lines break as in the design. */
+  .title {
+    font-size: clamp(2.5rem, calc(64 / 1920 * 100vw), 4rem);
+  }
+
+  .description {
+    max-width: calc(618 / 878 * 100%);
+  }
+
+  .video {
+    position: absolute;
+    top: calc(546 / 885 * 100%);
+    left: calc(1224 / 1920 * 100%);
+    z-index: 1;
+    width: calc(496 / 1920 * 100%);
+    max-width: none;
+  }
+}
+
+/* The artwork is cut by the frame edge; fade it into the page background. */
+.section::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 6rem;
+  background: linear-gradient(to bottom, transparent, var(--color-bg));
+  pointer-events: none;
+}

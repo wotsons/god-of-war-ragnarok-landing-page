@@ -79,13 +79,13 @@ Confirmados na página Colors (`12:159`) em 2026-12-01, exceto `--color-surface-
 | `--color-surface`    | `#27272e` | Cards de armas                       |
 | `--color-surface-2`  | `#1f1f24` | Cards de heróis                      |
 | `--color-accent`     | `#5092d2` | Bordas, ornamentos, estado ativo     |
-| `--color-action`     | `#3a77b3` | Fundo do botão primário (proposto)   |
+| `--color-action`     | `#5092d2` | Fundo do botão primário              |
 | `--color-text`       | `#ffffff` | Texto                                |
-| `--color-action-hover`  | `#336a9f` | Hover do botão primário           |
-| `--color-action-active` | `#2c5c8b` | Clique do botão primário          |
+| `--color-action-hover`  | `#66a2dc` | Hover do botão primário           |
+| `--color-action-active` | `#4a89c7` | Clique do botão primário          |
 | `--color-accent-active` | `#4885c0` | Clique em links                   |
 
-**Contraste:** branco sobre `#5092d2` dá 3,29:1, abaixo dos 4,5:1 exigidos pelo nível AA para texto de 14 px. `--color-action` proposto fica em cerca de 4,7:1.
+**Contraste:** o botão primário usa texto `--color-bg` sobre `--color-action` (5,48:1), como no design. Branco sobre `#5092d2` daria 3,29:1, abaixo dos 4,5:1 exigidos pelo nível AA para texto de 14 px.
 
 ### Tipografia
 
@@ -333,9 +333,9 @@ Cada uma tem um padrão, usado caso não haja outra definição.
 | 2   | Destino de "Bastidores" e "Comunidade" | Páginas oficiais da PlayStation, links a confirmar           |
 | 3   | Destino de "Compre Agora"              | Página oficial do jogo, link a confirmar                     |
 | 4   | Destino dos botões "Saiba mais"        | Hero: âncora para heróis; armas: página oficial              |
-| 5   | Vídeo                                  | Trailer oficial no YouTube (`youtube-nocookie`), a escolher  |
+| 5   | Vídeo                                  | Definido: revelação de 2021, canal PlayStation Brasil (`x6oF3Jxu7X0`) |
 | 6   | Galeria do Reino Nórdico               | Definido: ampliar em diálogo (6.4)                           |
 | 7   | Setas com quatro cards                 | Ocultas quando tudo cabe (diferente do design)               |
-| 8   | Contraste do botão                     | Escurecer para `#3a77b3`; alternativa: texto escuro          |
+| 8   | Contraste do botão                     | Definido: texto escuro, como no design (seção 4)             |
 | 9   | Idioma do repositório                  | Código, commits e README em inglês; spec e site em português |
 | 10  | Hospedagem                             | Vercel (conta criada por você)                               |

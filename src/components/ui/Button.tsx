@@ -3,13 +3,13 @@ import type { ComponentPropsWithoutRef } from "react";
 import { ExternalLinkMark, isExternalHref } from "./ExternalLinkMark";
 
 const BASE =
-  "inline-flex min-h-14 items-center justify-center gap-2 rounded px-8 py-3 text-center font-heading text-button font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-50";
+  "inline-flex min-h-14 items-center justify-center gap-2 rounded-button px-8 py-3 text-center font-heading text-button font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-50";
 
 const VARIANTS = {
   primary:
-    "bg-action not-disabled:hover:bg-action-hover not-disabled:active:bg-action-active",
+    "bg-action text-bg not-disabled:hover:bg-action-hover not-disabled:active:bg-action-active",
   outline:
-    "border border-text/40 not-disabled:hover:bg-text/10 not-disabled:active:bg-text/5",
+    "border border-text/50 not-disabled:hover:bg-text/10 not-disabled:active:bg-text/5",
 };
 
 type SharedProps = { variant?: keyof typeof VARIANTS };

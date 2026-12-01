@@ -8,7 +8,7 @@ import {
 } from "react";
 
 const FOCUSABLE =
-  'a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), iframe, [tabindex]:not([tabindex="-1"])';
+  'a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), iframe, [tabindex]:not([tabindex="-1"]):not([data-focus-guard])';
 
 type DialogProps = Omit<
   ComponentPropsWithoutRef<"dialog">,
@@ -22,7 +22,7 @@ type DialogProps = Omit<
  * Modal dialog on top of the native element, which handles `Esc`, makes the
  * rest of the page inert and returns focus to the opener when it closes.
  */
-export function Dialog({ open, onClose, ...props }: DialogProps) {
+export function Dialog({ open, onClose, children, ...props }: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -36,7 +36,22 @@ export function Dialog({ open, onClose, ...props }: DialogProps) {
   return (
     // The handler only wraps Tab, which comes from focusable descendants.
     // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions
-    <dialog {...props} ref={ref} onClose={onClose} onKeyDown={wrapFocus} />
+    <dialog {...props} ref={ref} onClose={onClose} onKeyDown={wrapFocus}>
+      {children}
+      {/*
+       * Keys pressed inside an iframe never reach this document, so Tab can
+       * leave an embedded player unnoticed. It lands here and starts over.
+       */}
+      {/* eslint-disable jsx-a11y/no-static-element-interactions, jsx-a11y/no-noninteractive-tabindex -- focus guard, not a control */}
+      <span
+        data-focus-guard
+        tabIndex={0}
+        onFocus={() =>
+          ref.current?.querySelector<HTMLElement>(FOCUSABLE)?.focus()
+        }
+      />
+      {/* eslint-enable jsx-a11y/no-static-element-interactions, jsx-a11y/no-noninteractive-tabindex */}
+    </dialog>
   );
 }
 
