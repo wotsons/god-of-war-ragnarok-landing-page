@@ -7,9 +7,10 @@ export const MAIN_CONTENT_ID = "conteudo";
 
 export const HEROES_ID = "herois";
 
+export const REALM_ID = "reino-nordico";
+
 export const navLinks: readonly NavLink[] = [
-  // The target section arrives in phase 2.
-  { label: "Vídeos e Telas", href: "#reino-nordico" },
+  { label: "Vídeos e Telas", href: `#${REALM_ID}` },
   {
     label: "Bastidores",
     href: "https://blog.br.playstation.com/2022/10/18/apresentando-a-serie-os-bastidores-de-god-of-war-ragnarok/",

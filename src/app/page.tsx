@@ -1,6 +1,7 @@
 import { Header } from "@/components/sections/header/Header";
 import { Hero } from "@/components/sections/hero/Hero";
 import { Heroes } from "@/components/sections/heroes/Heroes";
+import { Realm } from "@/components/sections/realm/Realm";
 import { MAIN_CONTENT_ID } from "@/content/navigation";
 
 export default function Home() {
@@ -15,6 +16,7 @@ export default function Home() {
       >
         <Hero />
         <Heroes />
+        <Realm />
         {/* Moves to the footer when that section is built. */}
         <p className="mx-auto max-w-content px-4 py-16 text-center md:px-8">
           Projeto de fã, sem fins comerciais e sem vínculo com a Sony. Marcas e
