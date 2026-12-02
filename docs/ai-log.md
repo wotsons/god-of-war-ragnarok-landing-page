@@ -13,3 +13,4 @@ Mistakes made by AI during this project, how they were caught and how they were 
 | 2026-12-01 | Added a CSS Module although the Tailwind loader rule turned it into global CSS       | Layout measurements          | Excluded `*.module.css` from the Turbopack rule          |
 | 2026-12-01 | Stretched the exported artwork, already cut at the frame edge, to the node height    | Side-by-side with the Figma  | Used the file's own ratio and corrected the layout test  |
 | 2026-12-01 | Let the title run over the artwork at 1280px, with 2.5:1 contrast                    | Pixel contrast measurement   | Scaled the title with the frame from 1280px up           |
+| 2026-12-02 | Sampled the dimmed heroes card from the capture and specified it as the card colour  | Reading the heroes frame     | Used the surface colour under a 50% veil; token removed  |

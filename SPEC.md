@@ -71,13 +71,12 @@ public/images/
 
 ### Cores
 
-Confirmados na página Colors (`12:159`) em 2026-12-01, exceto `--color-surface-2`, amostrado da captura. Os estados do botão e dos links são decisões deste projeto.
+Confirmados na página Colors (`12:159`) em 2026-12-01. Os estados do botão e dos links são decisões deste projeto.
 
 | Token                | Valor     | Uso                                  |
 | -------------------- | --------- | ------------------------------------ |
 | `--color-bg`         | `#16161a` | Fundo da página                      |
-| `--color-surface`    | `#27272e` | Cards de armas                       |
-| `--color-surface-2`  | `#1f1f24` | Cards de heróis                      |
+| `--color-surface`    | `#27272e` | Cards de armas e de heróis           |
 | `--color-accent`     | `#5092d2` | Bordas, ornamentos, estado ativo     |
 | `--color-action`     | `#5092d2` | Fundo do botão primário              |
 | `--color-text`       | `#ffffff` | Texto                                |
@@ -167,7 +166,7 @@ Aceite:
 
 ### 6.3 Heróis dos Nove Reinos (`10:38`)
 
-Quatro cards de 368 x 560 (fundo de 420 px; o personagem ultrapassa o topo) e setas.
+Quatro cards de 368 x 560 (fundo de 420 px; o personagem ultrapassa o topo) e setas. Em repouso os cards ficam escurecidos por um véu de 50% de `--color-bg`, só em telas com hover.
 
 - Lista com `scroll-snap`. Mobile: um card e parte do próximo. Tablet: dois ou três.
 - Setas aparecem somente quando há conteúdo fora da tela.
