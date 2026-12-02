@@ -5,6 +5,8 @@ export type NavLink = {
 
 export const MAIN_CONTENT_ID = "conteudo";
 
+export const HEROES_ID = "herois";
+
 export const navLinks: readonly NavLink[] = [
   // The target section arrives in phase 2.
   { label: "Vídeos e Telas", href: "#reino-nordico" },

@@ -3,10 +3,9 @@
  * Fluid values interpolate between a 390px and a 1920px viewport.
  */
 @theme {
-  /* Confirmed on the Figma "Colors" page, except surface-2 (sampled). */
+  /* Confirmed on the Figma "Colors" page, except white. */
   --color-bg: #16161a;
   --color-surface: #27272e;
-  --color-surface-2: #1f1f24;
   --color-accent: #5092d2;
   --color-text: #ffffff;
 
@@ -38,6 +37,8 @@
   --spacing-header-gutter: clamp(2rem, 10.625vw - 6.5rem, 6.25rem);
 
   --radius-button: 0.3125rem;
+  /* Space above a section: 64px at 390px, 176px at 1920px. */
+  --spacing-section: clamp(4rem, 2.22rem + 7.32vw, 11rem);
 
   --default-transition-duration: 150ms;
 }

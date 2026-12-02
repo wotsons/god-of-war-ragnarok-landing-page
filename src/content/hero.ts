@@ -1,4 +1,4 @@
-import type { NavLink } from "./navigation";
+import { HEROES_ID, type NavLink } from "./navigation";
 
 // Copy corrected as listed in SPEC.md section 6.7.
 export const heroTitle = "Um mundo mais sombrio e primitivo";
@@ -6,8 +6,10 @@ export const heroTitle = "Um mundo mais sombrio e primitivo";
 export const heroDescription =
   "Do mármore e colunas ornadas do Olimpo para as florestas, este é um reino novo, com suas próprias espécies de criaturas, monstros e deuses";
 
-// The target section arrives with the heroes.
-export const learnMoreLink: NavLink = { label: "Saiba mais", href: "#herois" };
+export const learnMoreLink: NavLink = {
+  label: "Saiba mais",
+  href: `#${HEROES_ID}`,
+};
 
 export const heroImages = {
   background: "/images/hero-background.png",
