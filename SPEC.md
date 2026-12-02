@@ -166,7 +166,7 @@ Aceite:
 
 ### 6.3 Heróis dos Nove Reinos (`10:38`)
 
-Quatro cards de 368 x 560 (fundo de 420 px; o personagem ultrapassa o topo) e setas. Em repouso os cards ficam escurecidos por um véu de 50% de `--color-bg`, só em telas com hover.
+Quatro cards de 368 x 560 (fundo de 420 px; o personagem ultrapassa o topo) e setas. Em repouso os cards ficam escurecidos por um véu de 50% de `--color-bg`, só em telas com hover. Um degradê na base mantém o nome legível (não está no design).
 
 - Lista com `scroll-snap`. Mobile: um card e parte do próximo. Tablet: dois ou três.
 - Setas aparecem somente quando há conteúdo fora da tela.

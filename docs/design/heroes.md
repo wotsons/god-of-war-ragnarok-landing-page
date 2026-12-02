@@ -38,6 +38,10 @@ Comparados pixel a pixel com os assets do Figma. Posição de cada arquivo dentr
 
 Todos em 1x: perdem nitidez em telas de alta densidade.
 
+## Diferença intencional
+
+O site acrescenta um degradê de `--color-bg` no terço inferior do card. Sem ele, o nome ficava com 1,7:1 sobre os metais do cinto do Kratos, abaixo dos 3:1 exigidos para texto grande.
+
 ## Fora deste frame
 
 As setas (`15:74`, `15:77`) não fazem parte do node `10:38`.

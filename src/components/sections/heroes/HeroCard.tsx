@@ -25,6 +25,8 @@ export function HeroCard({ name, image, position }: HeroProfile) {
         }}
       />
       <div className="absolute inset-0 bg-bg/50 opacity-0 transition-opacity [@media(hover:hover)]:not-group-hover:opacity-100" />
+      {/* Keeps the name readable over bright details of the artwork. */}
+      <div className="absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-t from-bg/80 via-bg/60 to-transparent" />
       <h3 className="absolute inset-x-0 bottom-[7.14%] text-center font-heading text-h3 font-bold">
         {name}
       </h3>
