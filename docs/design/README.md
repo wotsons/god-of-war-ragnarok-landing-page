@@ -11,6 +11,7 @@ Leitura feita em 2026-12-01 via Figma MCP. Consulte este arquivo antes de gastar
 | Seção         | Arquivo            |
 | ------------- | ------------------ |
 | Header e hero | [hero.md](hero.md) |
+| Heróis        | [heroes.md](heroes.md) |
 
 ## Páginas
 
@@ -57,7 +58,7 @@ Leitura feita em 2026-12-01 com uma captura da página: [colors.png](colors.png)
 | Yellow GOF 500  | `#5092d2` | Cor de destaque   |
 
 - A amostra "Yellow GOF 500" é azul (`#5092d2`), mas os rótulos dela dizem `#FFC34D`, `rgb(255, 195, 77)`. Os rótulos parecem esquecidos de outro projeto; vale a cor da amostra, que bate com o frame Desktop.
-- A página não lista o branco nem a cor dos cards de heróis (`#1f1f24`, ainda amostrada da captura).
+- A página não lista o branco. A cor `#1f1f24`, antes amostrada nos cards de heróis, é `#27272e` sob o véu de repouso ([heroes.md](heroes.md)).
 
 ## Lacunas
 
