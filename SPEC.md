@@ -184,7 +184,7 @@ Aceite:
 Três miniaturas (368 x 207), arte central e texto (404 px).
 
 - A arte do barco fica fixa. Cada miniatura abre a imagem ampliada em um diálogo, o mesmo componente usado no vídeo do hero.
-- Miniaturas esmaecidas em repouso; hover e foco restauram a opacidade e mostram a borda azul (no design, vistas na primeira).
+- Miniaturas esmaecidas em repouso, só em telas com hover; hover e foco restauram a opacidade e mostram a borda azul (no design, vistas na primeira).
 - Sem navegação entre imagens dentro do diálogo.
 - Mobile: título, texto, arte e miniaturas em linha.
 
