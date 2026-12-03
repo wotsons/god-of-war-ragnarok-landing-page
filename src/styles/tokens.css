@@ -37,6 +37,7 @@
   --spacing-header-gutter: clamp(2rem, 10.625vw - 6.5rem, 6.25rem);
 
   --radius-button: 0.3125rem;
+  --radius-card: 0.3125rem;
   /* Space above a section: 64px at 390px, 176px at 1920px. */
   --spacing-section: clamp(4rem, 2.22rem + 7.32vw, 11rem);
 

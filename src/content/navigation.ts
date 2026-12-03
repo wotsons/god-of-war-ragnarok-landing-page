@@ -9,6 +9,8 @@ export const HEROES_ID = "herois";
 
 export const REALM_ID = "reino-nordico";
 
+export const WEAPONS_ID = "armas";
+
 export const navLinks: readonly NavLink[] = [
   { label: "Vídeos e Telas", href: `#${REALM_ID}` },
   {
