@@ -4,6 +4,8 @@ import { fontVariables } from "./fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  // Share images need absolute addresses.
+  metadataBase: new URL("https://gow-ragnarok-six.vercel.app"),
   title: "God of War Ragnarök — projeto de fã",
   description:
     "Landing page de estudo, sem fins comerciais e sem vínculo com a Sony.",

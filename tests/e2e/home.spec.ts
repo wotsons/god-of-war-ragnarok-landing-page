@@ -38,3 +38,11 @@ test("does not scroll horizontally at 320px", async ({ page }) => {
 
   expect(overflow).toBeLessThanOrEqual(0);
 });
+
+test("offers an image for shared links", async ({ page, request }) => {
+  await page.goto("/");
+  const meta = page.locator('meta[property="og:image"]');
+  const url = new URL((await meta.getAttribute("content"))!);
+
+  expect((await request.get(url.pathname + url.search)).ok()).toBe(true);
+});
