@@ -24,11 +24,14 @@ export function Realm() {
         <div className="flex flex-col gap-4 xl:col-start-3 xl:row-start-1 xl:pt-[24.5%]">
           <SectionTitle id={titleId}>{realmTitle}</SectionTitle>
           {realmParagraphs.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
+            <p key={paragraph} data-reveal>
+              {paragraph}
+            </p>
           ))}
         </div>
         <Image
           {...realmArt}
+          data-reveal
           alt={realmArt.alt}
           sizes="(min-width: 120rem) 1576px, (min-width: 80rem) 100vw, (min-width: 48rem) 908px, 135vw"
           // The file has wide transparent margins, centred left of the middle.

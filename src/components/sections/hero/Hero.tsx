@@ -67,7 +67,7 @@ export function Hero() {
             <p className={`${styles.description} text-body-m`}>
               {heroDescription}
             </p>
-            <div className="mt-2 flex flex-wrap gap-4">
+            <div className={`${styles.actions} mt-2 flex flex-wrap gap-4`}>
               <Button href={buyLink.href}>{buyLink.label}</Button>
               <Button href={learnMoreLink.href} variant="outline">
                 {learnMoreLink.label}

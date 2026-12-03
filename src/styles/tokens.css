@@ -42,6 +42,12 @@
   --spacing-section: clamp(4rem, 2.22rem + 7.32vw, 11rem);
 
   --default-transition-duration: 150ms;
+
+  /* Motion (docs/adr/0002-motion.md). */
+  --duration-hover: 400ms;
+  --duration-reveal: 900ms;
+  --stagger: 120ms;
+  --ease-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* `inline` because next/font declares these variables on <html>. */

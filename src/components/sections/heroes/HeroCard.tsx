@@ -10,14 +10,17 @@ const percent = (value: number, total: number) => `${(value / total) * 100}%`;
  */
 export function HeroCard({ name, image, position }: HeroProfile) {
   return (
-    <li className="group relative aspect-[368/560] w-3/4 shrink-0 snap-start overflow-hidden md:w-[min(23rem,40%)] xl:w-auto">
+    <li
+      data-reveal
+      className="group relative aspect-[368/560] w-3/4 shrink-0 snap-start [clip-path:inset(-3rem_0_0_0)] md:w-[min(23rem,40%)] xl:w-auto"
+    >
       {/* The backdrop covers the lower 420 of the card's 560 pixels. */}
-      <div className="absolute inset-x-0 bottom-0 h-3/4 border border-transparent bg-surface transition-colors group-hover:border-accent" />
+      <div className="absolute inset-x-0 bottom-0 h-3/4 border border-transparent bg-surface transition duration-(--duration-hover) group-hover:border-accent group-hover:shadow-[inset_0_-6rem_6rem_-3rem_var(--color-accent)]" />
       <Image
         {...image}
         alt=""
         sizes={`${image.width}px`}
-        className="absolute h-auto max-w-none"
+        className="absolute h-auto max-w-none origin-bottom transition duration-(--duration-hover) ease-cinematic motion-safe:group-hover:scale-108 motion-safe:group-hover:drop-shadow-[0_0_1.5rem_var(--color-accent)]"
         style={{
           left: percent(position.x, HERO_CARD.width),
           top: percent(position.y, HERO_CARD.height),
@@ -27,7 +30,7 @@ export function HeroCard({ name, image, position }: HeroProfile) {
       <div className="absolute inset-0 bg-bg/50 opacity-0 transition-opacity [@media(hover:hover)]:not-group-hover:opacity-100" />
       {/* Keeps the name readable over bright details of the artwork. */}
       <div className="absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-t from-bg/80 via-bg/60 to-transparent" />
-      <h3 className="absolute inset-x-0 bottom-[7.14%] text-center font-heading text-h3 font-bold">
+      <h3 className="absolute inset-x-0 bottom-[7.14%] text-center font-heading text-h3 font-bold transition-[letter-spacing] duration-(--duration-hover) ease-cinematic motion-safe:group-hover:tracking-widest">
         {name}
       </h3>
     </li>

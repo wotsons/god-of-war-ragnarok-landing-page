@@ -65,9 +65,13 @@ export function HeroCarousel({ children }: { children: ReactNode }) {
         role="group"
         aria-label="Lista de heróis"
         tabIndex={overflow ? 0 : undefined}
-        className="snap-x snap-mandatory overflow-x-auto"
+        // Headroom, so a hero that grows under the pointer is not cut. The list
+        // only scrolls sideways: cards waiting to enter must not add a scroll.
+        className="-mt-12 snap-x snap-mandatory overflow-x-auto overflow-y-hidden pt-12"
       >
-        <ul className="flex gap-4 xl:grid xl:grid-cols-4">{children}</ul>
+        <ul data-reveal-group className="flex gap-4 xl:grid xl:grid-cols-4">
+          {children}
+        </ul>
       </div>
       {/* eslint-enable jsx-a11y/no-noninteractive-tabindex */}
 

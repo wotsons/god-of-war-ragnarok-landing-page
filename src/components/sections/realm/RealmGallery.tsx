@@ -15,9 +15,12 @@ export function RealmGallery({ className }: { className?: string }) {
 
   return (
     <div className={className}>
-      <ul className="grid grid-cols-3 gap-2 md:gap-4 xl:grid-cols-1 xl:gap-5">
+      <ul
+        data-reveal-group
+        className="grid grid-cols-3 gap-2 md:gap-4 xl:grid-cols-1 xl:gap-5"
+      >
         {realmShots.map((item) => (
-          <li key={item.src}>
+          <li key={item.src} data-reveal>
             <button
               type="button"
               aria-haspopup="dialog"
@@ -31,7 +34,7 @@ export function RealmGallery({ className }: { className?: string }) {
                 alt=""
                 sizes="(min-width: 120rem) 368px, (min-width: 80rem) 24vw, (min-width: 48rem) 224px, 33vw"
                 // Dimmed only where hovering can bring the picture back.
-                className="size-full object-cover transition-opacity [@media(hover:hover)]:not-group-hover:not-group-focus-visible:opacity-50"
+                className="size-full object-cover transition duration-(--duration-hover) ease-cinematic motion-safe:group-hover:scale-110 motion-safe:group-focus-visible:scale-110 [@media(hover:hover)]:not-group-hover:not-group-focus-visible:opacity-50"
               />
               <span className="absolute inset-0 rounded border border-transparent transition-colors group-hover:border-accent group-focus-visible:border-accent" />
               <span className="sr-only">Ampliar: {item.description}</span>

@@ -132,3 +132,53 @@
   background: linear-gradient(to bottom, transparent, var(--color-bg));
   pointer-events: none;
 }
+
+/*
+ * Entrance on load. The title, description and artwork only move: hiding them
+ * would delay the largest paint (SPEC.md section 7).
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .title,
+  .description,
+  .actions,
+  .video {
+    animation: rise var(--duration-reveal) var(--ease-cinematic) backwards;
+  }
+
+  .description {
+    animation-delay: var(--stagger);
+  }
+
+  .actions {
+    animation-name: rise, appear;
+    animation-delay: calc(var(--stagger) * 2);
+  }
+
+  .video {
+    animation-name: rise, appear;
+    animation-delay: calc(var(--stagger) * 3);
+  }
+
+  .art img {
+    animation: settle calc(var(--duration-reveal) * 2) var(--ease-cinematic)
+      backwards;
+  }
+}
+
+@keyframes rise {
+  from {
+    translate: 0 2.5rem;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes settle {
+  from {
+    scale: 1.08;
+  }
+}

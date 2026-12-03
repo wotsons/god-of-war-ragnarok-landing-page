@@ -9,6 +9,7 @@ export function SectionTitle({
   return (
     <h2
       {...props}
+      data-reveal="title"
       className={["font-heading text-h2 font-bold", className]
         .filter(Boolean)
         .join(" ")}

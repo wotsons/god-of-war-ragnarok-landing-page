@@ -16,6 +16,64 @@
   }
 }
 
+/* Underline that grows from the left under a link. */
+@utility link-grow {
+  background-image: linear-gradient(currentcolor, currentcolor);
+  background-position: left bottom;
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  transition:
+    background-size var(--duration-hover) var(--ease-cinematic),
+    color var(--default-transition-duration);
+
+  &:hover,
+  &:focus-visible {
+    background-size: 100% 1px;
+  }
+}
+
+/* Entrances, driven by `RevealObserver`. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-reveal-state] [data-reveal],
+  [data-reveal-state][data-reveal] {
+    transition:
+      opacity var(--duration-reveal) var(--ease-cinematic),
+      translate var(--duration-reveal) var(--ease-cinematic),
+      clip-path var(--duration-reveal) var(--ease-cinematic);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  [data-reveal-state="hidden"] [data-reveal],
+  [data-reveal-state="hidden"][data-reveal] {
+    opacity: 0;
+    translate: 0 3rem;
+    transition: none;
+  }
+
+  [data-reveal-state="shown"] [data-reveal="title"],
+  [data-reveal-state="shown"][data-reveal="title"] {
+    clip-path: inset(-20% -5%);
+  }
+
+  /* Titles are unveiled from the top down as they rise. */
+  [data-reveal-state="hidden"] [data-reveal="title"],
+  [data-reveal-state="hidden"][data-reveal="title"] {
+    clip-path: inset(-20% -5% 90% -5%);
+  }
+
+  [data-reveal-group] > :nth-child(2) {
+    --reveal-delay: var(--stagger);
+  }
+
+  [data-reveal-group] > :nth-child(3) {
+    --reveal-delay: calc(var(--stagger) * 2);
+  }
+
+  [data-reveal-group] > :nth-child(4) {
+    --reveal-delay: calc(var(--stagger) * 3);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   ::before,
