@@ -93,6 +93,28 @@ test.describe("under the pointer", () => {
     }
   });
 
+  test("never gives the heroes list a scroll while hovering", async ({
+    page,
+  }) => {
+    await page.goto("/", { waitUntil: "networkidle" });
+    await readThrough(page);
+    const list = page.getByRole("group", { name: "Lista de heróis" });
+
+    for (const width of [1280, 1920]) {
+      await page.setViewportSize({ width, height: 900 });
+      for (const card of await page.locator("#herois li").all()) {
+        await card.hover();
+        await expect(card.locator("img")).toHaveCSS("scale", "1.08");
+        expect(
+          await list.evaluate((element) => [
+            element.scrollWidth - element.clientWidth,
+            element.scrollHeight - element.clientHeight,
+          ]),
+        ).toEqual([0, 0]);
+      }
+    }
+  });
+
   test("grows the hero and the thumbnail", async ({ page }) => {
     await page.goto("/", { waitUntil: "networkidle" });
     for (const [item, picture] of [
