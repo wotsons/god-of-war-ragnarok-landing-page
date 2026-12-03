@@ -24,6 +24,9 @@ type DialogProps = Omit<
  */
 export function Dialog({ open, onClose, children, ...props }: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
+  const guardRef = useRef<HTMLSpanElement>(null);
+  // Set while focus is only passing through the guard, backwards.
+  const leaving = useRef(false);
 
   useEffect(() => {
     const dialog = ref.current;
@@ -46,7 +49,10 @@ export function Dialog({ open, onClose, children, ...props }: DialogProps) {
       onClose={() => {
         if (!ref.current?.open) onClose();
       }}
-      onKeyDown={wrapFocus}
+      onKeyDown={(event) => {
+        leaving.current = false;
+        wrapFocus(event, guardRef.current, () => (leaving.current = true));
+      }}
     >
       {children}
       {/*
@@ -55,28 +61,42 @@ export function Dialog({ open, onClose, children, ...props }: DialogProps) {
        */}
       {/* eslint-disable jsx-a11y/no-static-element-interactions, jsx-a11y/no-noninteractive-tabindex -- focus guard, not a control */}
       <span
+        ref={guardRef}
         data-focus-guard
         tabIndex={0}
-        onFocus={() =>
-          ref.current?.querySelector<HTMLElement>(FOCUSABLE)?.focus()
-        }
+        onFocus={() => {
+          if (leaving.current) leaving.current = false;
+          else ref.current?.querySelector<HTMLElement>(FOCUSABLE)?.focus();
+        }}
       />
       {/* eslint-enable jsx-a11y/no-static-element-interactions, jsx-a11y/no-noninteractive-tabindex */}
     </dialog>
   );
 }
 
-/** The native element still lets Tab leave for the browser UI; keep it in. */
-function wrapFocus(event: KeyboardEvent<HTMLDialogElement>) {
+/**
+ * The native element still lets Tab leave for the browser UI; keep it in.
+ *
+ * Going backwards from the first item, focus moves to the guard and the browser
+ * carries on from there, which takes it into an iframe's last control. Focusing
+ * the iframe itself would not: Firefox then leaves it without going inside.
+ */
+function wrapFocus(
+  event: KeyboardEvent<HTMLDialogElement>,
+  guard: HTMLElement | null,
+  passThrough: () => void,
+) {
   if (event.key !== "Tab") return;
 
   const items = event.currentTarget.querySelectorAll<HTMLElement>(FOCUSABLE);
   const first = items[0];
   const last = items[items.length - 1];
-  const [edge, target] = event.shiftKey ? [first, last] : [last, first];
 
-  if (document.activeElement === edge) {
+  if (event.shiftKey && document.activeElement === first) {
+    passThrough();
+    guard?.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
     event.preventDefault();
-    target?.focus();
+    first?.focus();
   }
 }
