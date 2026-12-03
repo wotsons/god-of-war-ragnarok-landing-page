@@ -73,6 +73,41 @@ describe("HeroCarousel", () => {
     expect(Element.prototype.scrollBy).not.toHaveBeenCalled();
   });
 
+  it("waits while the list is off screen", () => {
+    let report: IntersectionObserverCallback = () => {};
+    vi.stubGlobal(
+      "IntersectionObserver",
+      class {
+        constructor(callback: IntersectionObserverCallback) {
+          report = callback;
+        }
+        observe() {}
+        disconnect() {}
+      },
+    );
+    render(<HeroCarousel heroes={heroes} />);
+
+    act(() =>
+      report(
+        [{ isIntersecting: false } as IntersectionObserverEntry],
+        {} as IntersectionObserver,
+      ),
+    );
+    wait();
+
+    expect(Element.prototype.scrollBy).not.toHaveBeenCalled();
+    vi.unstubAllGlobals();
+  });
+
+  it("waits while the tab is hidden", () => {
+    vi.spyOn(document, "hidden", "get").mockReturnValue(true);
+    render(<HeroCarousel heroes={heroes} />);
+
+    wait();
+
+    expect(Element.prototype.scrollBy).not.toHaveBeenCalled();
+  });
+
   it("starts paused under reduced motion", () => {
     vi.spyOn(window, "matchMedia").mockReturnValue({
       matches: true,
