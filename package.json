@@ -15,7 +15,12 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
-    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build-storybook && pnpm test:e2e"
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build-storybook && pnpm test:e2e:chromium",
+    "test:e2e:chromium": "playwright test --project=mobile --project=desktop",
+    "test:browsers": "scripts/in-container.sh test:e2e --project=firefox --project=webkit --project=webkit-mobile",
+    "test:visual": "scripts/in-container.sh test:visual:run",
+    "test:visual:update": "scripts/in-container.sh test:visual:run --update-snapshots",
+    "test:visual:run": "playwright test --config=playwright.visual.config.ts"
   },
   "dependencies": {
     "next": "16.4.6",
