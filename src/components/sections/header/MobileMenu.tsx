@@ -45,7 +45,7 @@ export function MobileMenu() {
         open={open}
         onClose={close}
         aria-label="Menu"
-        className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none flex-col gap-8 overflow-y-auto bg-bg p-4 text-text open:flex md:px-8"
+        className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none translate-x-full flex-col gap-8 overflow-y-auto bg-bg p-4 text-text opacity-0 transition-[translate,opacity,display,overlay] transition-discrete duration-(--duration-hover) ease-cinematic open:flex open:translate-x-0 open:opacity-100 md:px-8 starting:open:translate-x-full starting:open:opacity-0"
       >
         <IconButton
           icon="close"
