@@ -6,7 +6,8 @@ const carousel = (page: Page) => ({
   scroller: page.getByRole("group", { name: "Lista de heróis" }),
   previous: page.getByRole("button", { name: "Herói anterior" }),
   next: page.getByRole("button", { name: "Próximo herói" }),
-  card: (name: string) => page.getByRole("listitem").filter({ hasText: name }),
+  card: (name: string) =>
+    page.locator("#herois").getByRole("listitem").filter({ hasText: name }),
 });
 
 const scrollLeft = (page: Page) =>
@@ -84,6 +85,9 @@ test.describe("with cards off screen", () => {
       });
     }).toPass();
 
+    // Only the sideways position matters: focusing the button below the list
+    // may leave the top of the card above the window.
+    await card("Angrboda").scrollIntoViewIfNeeded();
     await expect(card("Angrboda")).toBeInViewport({ ratio: 0.99 });
     // The focus must survive the button becoming unavailable.
     await expect(next).toBeFocused();

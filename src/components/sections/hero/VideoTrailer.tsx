@@ -3,8 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 
-import { Dialog } from "@/components/ui/Dialog";
-import { IconButton } from "@/components/ui/IconButton";
+import { MediaDialog } from "@/components/ui/MediaDialog";
 import { trailer } from "@/content/hero";
 
 const PLAYER_URL = `https://www.youtube-nocookie.com/embed/${trailer.videoId}?autoplay=1&rel=0&hl=pt-BR`;
@@ -42,18 +41,12 @@ export function VideoTrailer({ className }: { className?: string }) {
         <span className="sr-only">Assistir ao trailer</span>
       </button>
 
-      <Dialog
+      <MediaDialog
         open={open}
         onClose={() => setOpen(false)}
-        aria-label={trailer.title}
-        className="m-auto w-full max-w-[min(64rem,calc((100dvh-8rem)*16/9))] flex-col gap-2 bg-bg p-2 text-text backdrop:bg-bg/90 open:flex"
+        title={trailer.title}
+        closeLabel="Fechar vídeo"
       >
-        <IconButton
-          icon="close"
-          label="Fechar vídeo"
-          className="self-end"
-          onClick={() => setOpen(false)}
-        />
         {open && (
           <iframe
             src={PLAYER_URL}
@@ -65,7 +58,7 @@ export function VideoTrailer({ className }: { className?: string }) {
             className="aspect-video w-full"
           />
         )}
-      </Dialog>
+      </MediaDialog>
     </div>
   );
 }

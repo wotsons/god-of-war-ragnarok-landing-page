@@ -31,12 +31,23 @@ export function Dialog({ open, onClose, children, ...props }: DialogProps) {
 
     if (open && !dialog.open) dialog.showModal();
     if (!open && dialog.open) dialog.close();
-  }, [open]);
+    // No dependency list: `open` can stay true while the element was closed
+    // and the caller changed what it shows before hearing about it.
+  });
 
   return (
     // The handler only wraps Tab, which comes from focusable descendants.
     // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions
-    <dialog {...props} ref={ref} onClose={onClose} onKeyDown={wrapFocus}>
+    <dialog
+      {...props}
+      ref={ref}
+      // `close` is delivered after the dialog closed. If it was reopened in the
+      // meantime, the stale event must not close it again.
+      onClose={() => {
+        if (!ref.current?.open) onClose();
+      }}
+      onKeyDown={wrapFocus}
+    >
       {children}
       {/*
        * Keys pressed inside an iframe never reach this document, so Tab can
