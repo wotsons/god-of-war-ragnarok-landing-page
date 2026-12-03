@@ -256,6 +256,8 @@ Aceite:
 | Lighthouse mobile: performance             | 90 ou mais     |
 | Lighthouse: acessibilidade, práticas e SEO | 95 ou mais     |
 
+No CI, o LCP é medido com limitação de rede e CPU aplicada; as demais métricas, com a simulada ([ADR 3](docs/adr/0003-lcp.md)).
+
 Orçamento de JavaScript: 170 KiB comprimidos. A base medida na fase 0 foi de 131,7 KiB ([ADR 1](docs/adr/0001-stack.md)).
 
 ### Navegadores

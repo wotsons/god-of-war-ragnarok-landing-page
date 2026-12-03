@@ -25,3 +25,4 @@ Mistakes made by AI during this project, how they were caught and how they were 
 | 2026-12-03 | Left the hero as `overflow: hidden`, so the bleeding artwork still let it scroll sideways | First visual baselines       | `overflow: clip`, covered by a test          |
 | 2026-12-03 | Shift+Tab skipped the video player in Firefox: only Chromium had been tested         | Cross-browser run            | Focus passes through the trailing guard      |
 | 2026-12-03 | Trusted the default screenshot tolerance, which let a changed brand color pass       | Breaking a color on purpose  | Threshold 0.02 in the container              |
+| 2026-12-03 | Added a Lighthouse script that left a folder in the project under WSL, breaking the next build | A build right after a run   | Script removes the folder on exit            |
