@@ -20,7 +20,8 @@
     "test:browsers": "scripts/in-container.sh test:e2e --project=firefox --project=webkit --project=webkit-mobile",
     "test:visual": "scripts/in-container.sh test:visual:run",
     "test:visual:update": "scripts/in-container.sh test:visual:run --update-snapshots",
-    "test:visual:run": "playwright test --config=playwright.visual.config.ts"
+    "test:visual:run": "playwright test --config=playwright.visual.config.ts",
+    "lighthouse": "pnpm dlx @lhci/cli@0.16.1 autorun"
   },
   "dependencies": {
     "next": "16.4.6",
