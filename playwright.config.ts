@@ -35,7 +35,10 @@ export default defineConfig({
     { name: "firefox", use: { ...devices["Desktop Firefox"], ...desktop } },
     { name: "webkit", use: { ...devices["Desktop Safari"], ...desktop } },
     // Phone width and touch defaults of Safari.
-    { name: "webkit-mobile", use: { ...devices["iPhone 14"], viewport: { width: 390, height: 844 } } },
+    {
+      name: "webkit-mobile",
+      use: { ...devices["iPhone 14"], viewport: { width: 390, height: 844 } },
+    },
   ],
   webServer: {
     command: `pnpm build && pnpm start --port ${PORT}`,

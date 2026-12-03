@@ -49,3 +49,17 @@ jobs:
           name: playwright-report
           path: playwright-report
           retention-days: 7
+
+  visual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      # The same image that records the baselines on a developer's machine.
+      - run: scripts/in-container.sh test:visual:run
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: visual-report
+          path: playwright-report
+          retention-days: 7
