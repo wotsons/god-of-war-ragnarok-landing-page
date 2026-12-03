@@ -199,7 +199,8 @@ Aceite:
 
 Dois cards de 752 x 520, com respiro interno de 64 px, imagem à direita e botão "Saiba mais".
 
-- Abaixo de 1280 px: um card por linha, imagem sem cobrir o texto.
+- Abaixo de 1280 px: um card por linha, imagem sem cobrir o texto (abaixo de 768 px, acima dele).
+- "Saiba mais" leva ao [guia de combate oficial](https://www.playstation.com/pt-br/games/god-of-war-ragnarok/god-of-war-combat-refresher-course/).
 
 Aceite:
 
@@ -331,7 +332,7 @@ Cada uma tem um padrão, usado caso não haja outra definição.
 | 1   | Destino de "Vídeos e Telas"            | Âncora para Reino Nórdico                                    |
 | 2   | Destino de "Bastidores" e "Comunidade" | Páginas oficiais da PlayStation, links a confirmar           |
 | 3   | Destino de "Compre Agora"              | Página oficial do jogo, link a confirmar                     |
-| 4   | Destino dos botões "Saiba mais"        | Hero: âncora para heróis; armas: página oficial              |
+| 4   | Destino dos botões "Saiba mais"        | Hero: âncora para heróis; armas: guia de combate oficial              |
 | 5   | Vídeo                                  | Definido: revelação de 2021, canal PlayStation Brasil (`x6oF3Jxu7X0`) |
 | 6   | Galeria do Reino Nórdico               | Definido: ampliar em diálogo (6.4)                           |
 | 7   | Setas com quatro cards                 | Ocultas quando tudo cabe (diferente do design)               |
