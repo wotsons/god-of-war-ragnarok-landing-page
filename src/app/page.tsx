@@ -1,3 +1,4 @@
+import { Footer } from "@/components/sections/footer/Footer";
 import { Header } from "@/components/sections/header/Header";
 import { Hero } from "@/components/sections/hero/Hero";
 import { Heroes } from "@/components/sections/heroes/Heroes";
@@ -19,12 +20,8 @@ export default function Home() {
         <Heroes />
         <Realm />
         <Weapons />
-        {/* Moves to the footer when that section is built. */}
-        <p className="mx-auto max-w-content px-4 py-16 text-center md:px-8">
-          Projeto de fã, sem fins comerciais e sem vínculo com a Sony. Marcas e
-          imagens pertencem aos seus donos.
-        </p>
       </main>
+      <Footer />
     </>
   );
 }
