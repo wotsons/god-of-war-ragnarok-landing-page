@@ -1,3 +1,26 @@
+import {
+  HEROES_ID,
+  navLinks,
+  REALM_ID,
+  WEAPONS_ID,
+} from "@/content/navigation";
+
+export const footerNav = [
+  {
+    title: "Explorar",
+    links: [
+      { label: "Heróis", href: `#${HEROES_ID}` },
+      { label: "Reino Nórdico", href: `#${REALM_ID}` },
+      { label: "Armas", href: `#${WEAPONS_ID}` },
+    ],
+  },
+  {
+    title: "Oficial",
+    // The header's links that leave the site.
+    links: navLinks.filter((link) => !link.href.startsWith("#")),
+  },
+];
+
 export const disclaimer =
   "Projeto de fã, sem fins comerciais e sem vínculo com a Sony. Marcas e imagens pertencem aos seus donos.";
 
