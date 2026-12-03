@@ -8,11 +8,17 @@ const percent = (value: number, total: number) => `${(value / total) * 100}%`;
  * Where hovering exists, cards rest dimmed and light up under the pointer.
  * Touch screens show them lit, since they could never reveal them.
  */
-export function HeroCard({ name, image, position }: HeroProfile) {
+type HeroCardProps = HeroProfile & {
+  /** A repeat that only exists to make the slide endless. */
+  clone?: boolean;
+};
+
+export function HeroCard({ name, image, position, clone }: HeroCardProps) {
   return (
     <li
       data-reveal
-      className="group relative aspect-[368/560] w-3/4 shrink-0 snap-start md:w-[min(23rem,40%)] xl:w-auto"
+      aria-hidden={clone || undefined}
+      className="group relative aspect-[368/560] w-[75cqw] shrink-0 snap-start md:w-[min(23rem,40cqw)] xl:w-[calc((100cqw-2rem)/3)]"
     >
       {/* The backdrop covers the lower 420 of the card's 560 pixels. */}
       <div className="absolute inset-x-0 bottom-0 h-3/4 border border-transparent bg-surface transition duration-(--duration-hover) group-hover:border-accent group-hover:shadow-[inset_0_-6rem_6rem_-3rem_var(--color-accent)]" />

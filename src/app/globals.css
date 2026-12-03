@@ -32,6 +32,13 @@
   }
 }
 
+/* In-page links glide to their target. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 /* Entrances, driven by `RevealObserver`. */
 @media screen and (prefers-reduced-motion: no-preference) {
   [data-reveal-state] [data-reveal],
@@ -71,6 +78,15 @@
 
   [data-reveal-group] > :nth-child(4) {
     --reveal-delay: calc(var(--stagger) * 3);
+  }
+
+  /* The heroes in view are the middle copy of the endless slide. */
+  [data-reveal-group] > :nth-child(6) {
+    --reveal-delay: var(--stagger);
+  }
+
+  [data-reveal-group] > :nth-child(7) {
+    --reveal-delay: calc(var(--stagger) * 2);
   }
 }
 
