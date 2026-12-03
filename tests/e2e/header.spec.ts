@@ -197,10 +197,11 @@ test.describe("desktop layout", () => {
 test("disables transitions when reduced motion is requested", async ({
   page,
 }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
   const link = page
     .getByRole("link", { name: BUY, includeHidden: true })
     .first();
-  await expect(link).toHaveCSS("transition-duration", "0.15s");
+  await expect(link).toHaveCSS("transition-duration", "0.4s");
 
   await page.emulateMedia({ reducedMotion: "reduce" });
 

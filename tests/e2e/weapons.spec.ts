@@ -20,7 +20,11 @@ test("keeps the text clear of the picture below 1280px", async ({ page }) => {
     // Boxes are read one by one, so retry until the resize has settled.
     await expect(async () => {
       for (const card of await cards(page).all()) {
-        const text = (await card.locator("div").first().boundingBox())!;
+        const text = (await card
+          .locator("div")
+          .filter({ has: page.locator("h3") })
+          .first()
+          .boundingBox())!;
         const art = (await card.locator("img").boundingBox())!;
         const apart =
           art.y + art.height <= text.y + 1 || text.x + text.width <= art.x + 1;
