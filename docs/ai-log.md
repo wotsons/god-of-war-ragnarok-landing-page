@@ -17,3 +17,5 @@ Mistakes made by AI during this project, how they were caught and how they were 
 | 2026-12-02 | Shared dialog let a late `close` event shut a picture reopened right after closing   | Intermittent browser test    | Ignore the event while the dialog is open; added a test  |
 | 2026-12-02 | Dimmed the thumbnails with opacity, letting the boat art behind show through them    | Screenshot at 1920           | Opaque background on the button, covered by a test       |
 | 2026-12-02 | Centred the weapon pictures on phones, exposing the straight edge where the file is cut | Screenshot at 390       | Kept them against the right edge, covered by a test      |
+| 2026-12-03 | Put the external link icon in running text, where it fell onto a line of its own      | Screenshots of the footer    | Made the icon inline, covered by a layout test           |
+| 2026-12-03 | Weapons layout tests read boxes right after resizing and failed now and then         | Repeated test runs           | Wrapped the measurements in retrying assertions          |

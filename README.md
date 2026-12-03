@@ -4,7 +4,7 @@ A senior front-end portfolio project: a Figma design turned into an accessible, 
 
 > Unaffiliated, non-commercial fan project. God of War and related images and trademarks belong to their owners.
 
-**Status:** foundation and header are complete, and the hero, heroes, Norse realm and weapons sections are built. The [deployed page](https://gow-ragnarok-six.vercel.app) follows `main`.
+**Status:** foundation, header and every page section, including the footer, are built. Visual regression, cross-browser and manual tests come next. The [deployed page](https://gow-ragnarok-six.vercel.app) follows `main`.
 
 ## Getting started
 
