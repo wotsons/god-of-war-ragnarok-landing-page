@@ -16,3 +16,4 @@ Mistakes made by AI during this project, how they were caught and how they were 
 | 2026-12-02 | Sampled the dimmed heroes card from the capture and specified it as the card colour  | Reading the heroes frame     | Used the surface colour under a 50% veil; token removed  |
 | 2026-12-02 | Shared dialog let a late `close` event shut a picture reopened right after closing   | Intermittent browser test    | Ignore the event while the dialog is open; added a test  |
 | 2026-12-02 | Dimmed the thumbnails with opacity, letting the boat art behind show through them    | Screenshot at 1920           | Opaque background on the button, covered by a test       |
+| 2026-12-02 | Centred the weapon pictures on phones, exposing the straight edge where the file is cut | Screenshot at 390       | Kept them against the right edge, covered by a test      |

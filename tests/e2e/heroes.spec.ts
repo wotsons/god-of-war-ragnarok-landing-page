@@ -18,7 +18,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test("is where 'Saiba mais' leads", async ({ page }) => {
-  await page.getByRole("link", { name: "Saiba mais" }).click();
+  await page.getByRole("link", { name: "Saiba mais", exact: true }).click();
 
   await expect(page).toHaveURL(/#herois$/);
   await expect(
@@ -61,7 +61,7 @@ test.describe("with cards off screen", () => {
 
   test("is reached by Tab, followed by the arrow buttons", async ({ page }) => {
     const { scroller, previous, next } = carousel(page);
-    await page.getByRole("link", { name: "Saiba mais" }).focus();
+    await page.getByRole("link", { name: "Saiba mais", exact: true }).focus();
     await page.keyboard.press("Tab"); // trailer
     for (const target of [scroller, previous, next]) {
       await page.keyboard.press("Tab");

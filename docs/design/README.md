@@ -13,6 +13,7 @@ Leitura feita em 2026-12-01 via Figma MCP. Consulte este arquivo antes de gastar
 | Header e hero | [hero.md](hero.md) |
 | Heróis        | [heroes.md](heroes.md) |
 | Reino Nórdico | [realm.md](realm.md)   |
+| Armas         | [weapons.md](weapons.md) |
 
 ## Páginas
 
