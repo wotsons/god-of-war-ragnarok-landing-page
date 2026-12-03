@@ -17,16 +17,19 @@ test("keeps the text clear of the picture below 1280px", async ({ page }) => {
   for (const width of [320, 390, 768, 1279]) {
     await page.setViewportSize({ width, height: 900 });
 
-    for (const card of await cards(page).all()) {
-      const text = (await card.locator("div").first().boundingBox())!;
-      const art = (await card.locator("img").boundingBox())!;
-      const apart =
-        art.y + art.height <= text.y + 1 || text.x + text.width <= art.x + 1;
-      expect(apart, `at ${width}px`).toBe(true);
-    }
-    expect(
-      await page.evaluate(() => document.documentElement.scrollWidth),
-    ).toBe(width);
+    // Boxes are read one by one, so retry until the resize has settled.
+    await expect(async () => {
+      for (const card of await cards(page).all()) {
+        const text = (await card.locator("div").first().boundingBox())!;
+        const art = (await card.locator("img").boundingBox())!;
+        const apart =
+          art.y + art.height <= text.y + 1 || text.x + text.width <= art.x + 1;
+        expect(apart, `at ${width}px`).toBe(true);
+      }
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+      ).toBe(width);
+    }).toPass();
   }
 });
 
@@ -36,11 +39,14 @@ test("keeps the picture against the right edge, where its file is cut", async ({
   for (const width of [390, 768, 1280]) {
     await page.setViewportSize({ width, height: 900 });
 
-    for (const card of await cards(page).all()) {
-      const outer = (await card.boundingBox())!;
-      const art = (await card.locator("img").boundingBox())!;
-      expect(art.x + art.width).toBeCloseTo(outer.x + outer.width, 0);
-    }
+    // Boxes are read one by one, so retry until the resize has settled.
+    await expect(async () => {
+      for (const card of await cards(page).all()) {
+        const outer = (await card.boundingBox())!;
+        const art = (await card.locator("img").boundingBox())!;
+        expect(art.x + art.width).toBeCloseTo(outer.x + outer.width, 0);
+      }
+    }).toPass();
   }
 });
 
@@ -48,15 +54,20 @@ test("keeps every heading and button inside its card", async ({ page }) => {
   for (const width of [320, 1280, 1920]) {
     await page.setViewportSize({ width, height: 900 });
 
-    for (const card of await cards(page).all()) {
-      const outer = (await card.boundingBox())!;
-      for (const part of [card.locator("h3"), card.locator("a")]) {
-        const box = (await part.boundingBox())!;
-        expect(box.y).toBeGreaterThanOrEqual(outer.y);
-        expect(box.y + box.height).toBeLessThanOrEqual(outer.y + outer.height);
-        expect(box.x + box.width).toBeLessThanOrEqual(outer.x + outer.width);
+    // Boxes are read one by one, so retry until the resize has settled.
+    await expect(async () => {
+      for (const card of await cards(page).all()) {
+        const outer = (await card.boundingBox())!;
+        for (const part of [card.locator("h3"), card.locator("a")]) {
+          const box = (await part.boundingBox())!;
+          expect(box.y).toBeGreaterThanOrEqual(outer.y);
+          expect(box.y + box.height).toBeLessThanOrEqual(
+            outer.y + outer.height,
+          );
+          expect(box.x + box.width).toBeLessThanOrEqual(outer.x + outer.width);
+        }
       }
-    }
+    }).toPass();
   }
 });
 
