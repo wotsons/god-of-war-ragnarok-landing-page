@@ -10,7 +10,10 @@ Unaffiliated fan project built as a senior front-end portfolio piece. `SPEC.md` 
 - `pnpm lint`, `pnpm typecheck`, `pnpm format`
 - `pnpm test`: unit tests; single file: `pnpm test src/app/page.test.tsx`
 - `pnpm test:e2e`: builds, serves on port 3100 and runs Playwright with axe
-- `pnpm check`: everything CI runs
+- `pnpm test:browsers`: Firefox and WebKit, in a Docker container
+- `pnpm test:visual`: screenshots, in the same container; `test:visual:update` records them. Look at the new images before committing
+- `pnpm lighthouse`: after `pnpm build`; fails below the targets of `SPEC.md` section 7
+- `pnpm check`: the CI checks that run without Docker (Chromium only)
 
 ## Decisions the code does not show
 
@@ -29,5 +32,5 @@ Unaffiliated fan project built as a senior front-end portfolio piece. `SPEC.md` 
 ## Working agreement
 
 - One pull request per phase, or per section in phase 2. Conventional Commits.
-- A change is done when `pnpm check` passes and the result was checked in a browser.
+- A change is done when `pnpm check` passes, plus the container checks when it touches the page, and the result was checked in a browser.
 - When you catch a mistake made by AI, add it to `docs/ai-log.md`.
