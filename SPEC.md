@@ -211,6 +211,13 @@ Aceite:
 
 Aviso de projeto de fã, crédito ao autor do design ([Matheus Vieira](https://www.figma.com/@matheusdias20), com link para o [arquivo original](https://www.figma.com/community/file/1181985322874464822/landing-page-god-of-war) e para a licença CC BY 4.0), link do repositório.
 
+Layout (decisão deste projeto, sem desenho no Figma):
+
+- Ornamento do header no topo e degradê de `--color-bg` para `--color-surface`.
+- Logo, aviso e "Compre Agora"; navegação "Explorar" (seções da página) e "Oficial" (links externos do header).
+- Base com o crédito do design, o repositório e "Voltar ao topo".
+- Abaixo de 768 px, a marca ocupa a largura toda e as duas navegações ficam lado a lado.
+
 Aceite:
 
 - [ ] Texto: "Projeto de fã, sem fins comerciais e sem vínculo com a Sony. Marcas e imagens pertencem aos seus donos."
