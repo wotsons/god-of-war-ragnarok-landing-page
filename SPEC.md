@@ -126,6 +126,7 @@ O design não define estas regras; são decisões deste projeto.
 - Só `transform`, `opacity` e `clip-path` em entradas; nada que mude o layout. O título, o fundo e a arte do hero nunca começam invisíveis.
 - Sem JavaScript ou com `prefers-reduced-motion`, o conteúdo aparece parado e visível, sem transições.
 - Movimento contínuo por mais de 5 s precisa de botão de pausa.
+- Links internos rolam suavemente; o menu mobile entra deslizando.
 
 ## 5. Responsivo
 
@@ -172,16 +173,16 @@ Aceite:
 
 Quatro cards de 368 x 560 (fundo de 420 px; o personagem ultrapassa o topo) e setas. Em repouso os cards ficam escurecidos por um véu de 50% de `--color-bg`, só em telas com hover. Um degradê na base mantém o nome legível (não está no design).
 
-- Lista com `scroll-snap`. Mobile: um card e parte do próximo. Tablet: dois ou três.
-- Setas aparecem somente quando há conteúdo fora da tela.
+- Slide sem fim, com `scroll-snap`. Mobile: um card e parte do próximo. Tablet: dois ou três. Desktop: três cards de 368 px, centralizados.
+- Setas e pausa sempre visíveis, abaixo da lista.
 - Borda azul (vista no card da Freya) tratada como estado de hover. Os cards não são clicáveis.
 
 Aceite:
 
-- [ ] Funciona por toque, mouse e teclado; setas desabilitadas nas pontas.
+- [ ] Funciona por toque, mouse e teclado; sem pontas, nos dois sentidos.
 - [ ] Setas com nome acessível; área de toque de no mínimo 44 x 44 px.
 - [ ] Nomes em texto real, com capitalização uniforme.
-- [ ] Sem rotação automática.
+- [ ] Rotação automática a cada 4 s, com botão de pausa; espera com o ponteiro ou o foco na lista, fora da tela e em aba oculta; com `prefers-reduced-motion`, começa pausada.
 
 ### 6.4 Lute no Reino Nórdico (`15:71`)
 

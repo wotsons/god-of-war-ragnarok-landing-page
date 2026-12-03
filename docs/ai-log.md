@@ -21,3 +21,4 @@ Mistakes made by AI during this project, how they were caught and how they were 
 | 2026-12-03 | Weapons layout tests read boxes right after resizing and failed now and then         | Repeated test runs           | Wrapped the measurements in retrying assertions          |
 | 2026-12-03 | Hover zoom cut the head of a hero and the blade of the axe at the card edge         | Frames captured while hovering | Headroom above the cards; smaller zoom on the weapons  |
 | 2026-12-03 | Used `clip-path` to cut the hero artwork, which still left the list able to scroll | The user, hovering the last card | Clipping wrapper with `overflow-clip`, covered by a test |
+| 2026-12-03 | The endless slide left every hero invisible: the observed list box did not cover them | Browser test of the entrances | List as wide as its cards; card widths from the container |
