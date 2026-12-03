@@ -76,6 +76,11 @@ test("loads the large picture only when asked, without a jump", async ({
   page,
 }) => {
   const { thumbnail, picture } = gallery(page);
+  // WebKit loads lazy thumbnails late; they must not be taken for the large file.
+  for (const image of await page.locator("#reino-nordico li img").all()) {
+    await image.scrollIntoViewIfNeeded();
+    await expect(image).toHaveJSProperty("complete", true);
+  }
   await thumbnail().scrollIntoViewIfNeeded();
   await page.waitForLoadState("networkidle");
   const before = await page.evaluate(() => window.scrollY);

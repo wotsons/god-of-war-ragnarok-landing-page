@@ -22,3 +22,7 @@ Mistakes made by AI during this project, how they were caught and how they were 
 | 2026-12-03 | Hover zoom cut the head of a hero and the blade of the axe at the card edge         | Frames captured while hovering | Headroom above the cards; smaller zoom on the weapons  |
 | 2026-12-03 | Used `clip-path` to cut the hero artwork, which still left the list able to scroll | The user, hovering the last card | Clipping wrapper with `overflow-clip`, covered by a test |
 | 2026-12-03 | The endless slide left every hero invisible: the observed list box did not cover them | Browser test of the entrances | List as wide as its cards; card widths from the container |
+| 2026-12-03 | Left the hero as `overflow: hidden`, so the bleeding artwork still let it scroll sideways | First visual baselines       | `overflow: clip`, covered by a test          |
+| 2026-12-03 | Shift+Tab skipped the video player in Firefox: only Chromium had been tested         | Cross-browser run            | Focus passes through the trailing guard      |
+| 2026-12-03 | Trusted the default screenshot tolerance, which let a changed brand color pass       | Breaking a color on purpose  | Threshold 0.02 in the container              |
+| 2026-12-03 | Added a Lighthouse script that left a folder in the project under WSL, breaking the next build | A build right after a run   | Script removes the folder on exit            |

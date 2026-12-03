@@ -4,7 +4,7 @@ A senior front-end portfolio project: a Figma design turned into an accessible, 
 
 > Unaffiliated, non-commercial fan project. God of War and related images and trademarks belong to their owners.
 
-**Status:** foundation, header and every page section, including the footer, are built. Visual regression, cross-browser and manual tests come next. The [deployed page](https://gow-ragnarok-six.vercel.app) follows `main`.
+**Status:** foundation, header and every page section, including the footer, are built. Visual regression, cross-browser tests and Lighthouse budgets run in CI; [manual tests](docs/manual-tests.md) are still to be done. The [deployed page](https://gow-ragnarok-six.vercel.app) follows `main`.
 
 ## Getting started
 
@@ -18,16 +18,19 @@ pnpm dev
 
 ## Scripts
 
-| Command          | What it does                                 |
-| ---------------- | -------------------------------------------- |
-| `pnpm dev`       | Development server                           |
-| `pnpm build`     | Production build                             |
-| `pnpm lint`      | ESLint, including strict accessibility rules |
-| `pnpm typecheck` | Route types and TypeScript                   |
-| `pnpm test`      | Unit tests                                   |
-| `pnpm storybook` | Component workshop on port 6006              |
-| `pnpm test:e2e`  | Browser and accessibility tests              |
-| `pnpm check`     | All checks, in the order CI uses             |
+| Command              | What it does                                 |
+| -------------------- | -------------------------------------------- |
+| `pnpm dev`           | Development server                           |
+| `pnpm build`         | Production build                             |
+| `pnpm lint`          | ESLint, including strict accessibility rules |
+| `pnpm typecheck`     | Route types and TypeScript                   |
+| `pnpm test`          | Unit tests                                   |
+| `pnpm storybook`     | Component workshop on port 6006              |
+| `pnpm test:e2e`      | Browser and accessibility tests              |
+| `pnpm check`         | Checks that do not need Docker               |
+| `pnpm test:browsers` | Firefox and WebKit, in a container           |
+| `pnpm test:visual`   | Screenshot comparison, in a container        |
+| `pnpm lighthouse`    | Performance budgets, after a build           |
 
 ## Documentation
 

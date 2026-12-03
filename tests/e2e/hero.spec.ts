@@ -56,7 +56,10 @@ test("requests nothing from other origins before the click", async ({
   // Neither pointing at nor focusing the thumbnail may preload the player.
   await trailer(page).trigger.hover();
   await trailer(page).trigger.focus();
-  await page.mouse.wheel(0, 4000);
+  // Not the mouse wheel, which mobile WebKit does not have.
+  await page.evaluate(() =>
+    window.scrollTo({ top: 4000, behavior: "instant" }),
+  );
   await page.waitForLoadState("networkidle");
 
   expect(external).toEqual([]);
@@ -149,6 +152,7 @@ test.describe("trailer dialog", () => {
 test("preloads the largest image and downloads one artwork", async ({
   page,
   viewport,
+  browserName,
 }) => {
   const artwork = new Set<string>();
   page.on("request", (request) => {
@@ -163,6 +167,9 @@ test("preloads the largest image and downloads one artwork", async ({
       ? "/images/hero-art-mobile.png"
       : "/images/hero-art.png",
   ]);
+
+  // WebKit may report the largest paint without a URL; the rest runs elsewhere.
+  if (browserName === "webkit") return;
 
   const { largest, preloaded } = await page.evaluate(async () => {
     const entry = await new Promise<PerformanceEntry & { url: string }>(
@@ -262,3 +269,18 @@ function expectNear(
     expect(Math.abs(actual[key]! - value), key).toBeLessThanOrEqual(2);
   }
 }
+
+test("cannot be scrolled sideways by its bleeding artwork", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 768, height: 900 });
+  await page.goto("/", { waitUntil: "networkidle" });
+
+  const scrolled = await page.locator("#hero-title").evaluate((title) => {
+    const section = title.closest("section")!;
+    section.scrollLeft = 100;
+    return section.scrollLeft;
+  });
+
+  expect(scrolled).toBe(0);
+});

@@ -111,7 +111,12 @@ test.describe("on a touch screen", () => {
   });
   test.skip(({ viewport }) => viewport!.width >= 1280, "runs once");
 
-  test("scrolls by swiping and shows the cards lit", async ({ page }) => {
+  test("scrolls by swiping and shows the cards lit", async ({
+    page,
+    browserName,
+  }) => {
+    test.skip(browserName !== "chromium", "raw touch events need CDP");
+
     const { scroller } = carousel(page);
     const box = (await scroller.boundingBox())!;
     // Raw touch events: Chromium's synthetic scroll gesture does nothing

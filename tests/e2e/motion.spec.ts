@@ -13,7 +13,13 @@ async function readThrough(page: Page) {
       (top) => window.scrollTo({ top, behavior: "instant" }),
       y,
     );
-    await page.waitForTimeout(30);
+    // Two frames, so the observers have run; WebKit can be slow to draw one.
+    await page.evaluate(
+      () =>
+        new Promise((done) =>
+          requestAnimationFrame(() => requestAnimationFrame(done)),
+        ),
+    );
   }
 }
 
