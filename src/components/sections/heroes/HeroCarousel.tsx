@@ -28,11 +28,18 @@ const prefersReducedMotion = () => window.matchMedia(REDUCED_MOTION).matches;
 
 const subscribeToNothing = () => () => {};
 
-/** Distance between two cards, and the length of one copy of the list. */
+/**
+ * Distance between two cards, length of one copy of the list, and how far from
+ * the left edge a snapped card rests (more than zero when cards snap centred).
+ */
 function measure(scroller: HTMLElement, count: number) {
   const [first, second] = scroller.querySelectorAll("li");
   const step = first && second ? second.offsetLeft - first.offsetLeft : 0;
-  return { step, set: step * count };
+  const inset =
+    first && getComputedStyle(first).scrollSnapAlign === "center"
+      ? (scroller.clientWidth - first.offsetWidth) / 2
+      : 0;
+  return { step, set: step * count, inset };
 }
 
 /**
@@ -73,17 +80,20 @@ export function HeroCarousel({ heroes }: { heroes: readonly HeroProfile[] }) {
     let index = 0;
     let timer: ReturnType<typeof setTimeout>;
     const place = () => {
-      const { step, set } = measure(scroller, count);
-      scroller.scrollLeft = set + index * step;
+      const { step, set, inset } = measure(scroller, count);
+      scroller.scrollLeft = set + index * step - inset;
     };
     const settle = () => {
-      const { step, set } = measure(scroller, count);
+      const { step, set, inset } = measure(scroller, count);
       if (!step) return;
 
-      let left = scroller.scrollLeft;
+      // Position of the resting card within the whole list.
+      let left = scroller.scrollLeft + inset;
       if (left < set - step / 2) left += set;
       else if (left >= 2 * set - step / 2) left -= set;
-      if (left !== scroller.scrollLeft) scroller.scrollLeft = left;
+      if (Math.abs(left - inset - scroller.scrollLeft) >= 1) {
+        scroller.scrollLeft = left - inset;
+      }
       index = Math.round((left - set) / step);
     };
     const onScroll = () => {

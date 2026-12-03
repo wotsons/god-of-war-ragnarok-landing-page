@@ -10,13 +10,16 @@ const carousel = (page: Page) => ({
   play: page.getByRole("button", { name: "Reproduzir slide" }),
 });
 
-/** Name of the card against the left edge of the list. */
+/** Name of the resting card: centred on phones, first on the left otherwise. */
 const leading = (page: Page) =>
   carousel(page).scroller.evaluate((element) => {
-    const left = element.getBoundingClientRect().left;
-    const card = [...element.querySelectorAll("li")].find(
-      (item) => Math.abs(item.getBoundingClientRect().left - left) < 2,
-    );
+    const list = element.getBoundingClientRect();
+    const centred = window.innerWidth < 768;
+    const card = [...element.querySelectorAll("li")].find((item) => {
+      const box = item.getBoundingClientRect();
+      const inset = centred ? (list.width - box.width) / 2 : 0;
+      return Math.abs(box.left - list.left - inset) < 2;
+    });
     return card?.textContent ?? "";
   });
 
@@ -132,6 +135,21 @@ test.describe("on a touch screen", () => {
     await expect(
       page.locator("#herois li div[class*='bg-bg/50']").first(),
     ).toHaveCSS("opacity", "0");
+  });
+});
+
+test.describe("phone layout", () => {
+  test.skip(({ viewport }) => viewport!.width >= 768, "wide");
+
+  test("centres the hero, with its neighbours peeking", async ({ page }) => {
+    await expect.poll(() => leading(page)).toBe("Kratos");
+    const card = (await page
+      .locator("#herois li:not([aria-hidden])")
+      .first()
+      .boundingBox())!;
+
+    expect(card.x + card.width / 2).toBeCloseTo(390 / 2, 0);
+    expect(card.x).toBeGreaterThan(32);
   });
 });
 

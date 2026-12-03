@@ -173,7 +173,7 @@ Aceite:
 
 Quatro cards de 368 x 560 (fundo de 420 px; o personagem ultrapassa o topo) e setas. Em repouso os cards ficam escurecidos por um véu de 50% de `--color-bg`, só em telas com hover. Um degradê na base mantém o nome legível (não está no design).
 
-- Slide sem fim, com `scroll-snap`. Mobile: um card e parte do próximo. Tablet: dois ou três. Desktop: três cards de 368 px, centralizados.
+- Slide sem fim, com `scroll-snap`. Mobile: um card centralizado, com parte dos vizinhos dos dois lados. Tablet: dois ou três. Desktop: três cards de 368 px, centralizados.
 - Setas e pausa sempre visíveis, abaixo da lista.
 - Borda azul (vista no card da Freya) tratada como estado de hover. Os cards não são clicáveis.
 
