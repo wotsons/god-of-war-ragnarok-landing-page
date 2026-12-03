@@ -61,6 +61,8 @@ test.describe("with cards off screen", () => {
 
   test("is reached by Tab, followed by the arrow buttons", async ({ page }) => {
     const { scroller, previous, next } = carousel(page);
+    // The list only joins the tab order once hydrated.
+    await expect(scroller).toHaveAttribute("tabindex", "0");
     await page.getByRole("link", { name: "Saiba mais", exact: true }).focus();
     await page.keyboard.press("Tab"); // trailer
     for (const target of [scroller, previous, next]) {

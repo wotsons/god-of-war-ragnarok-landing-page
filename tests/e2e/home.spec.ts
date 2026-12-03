@@ -13,6 +13,13 @@ test("renders the page in Brazilian Portuguese", async ({ page }) => {
 });
 
 test("has no automatically detectable WCAG violations", async ({ page }) => {
+  // Below 1280px the heroes list only becomes focusable once hydrated.
+  if (page.viewportSize()!.width < 1280) {
+    await expect(
+      page.getByRole("group", { name: "Lista de heróis" }),
+    ).toHaveAttribute("tabindex", "0");
+  }
+
   const { violations } = await new AxeBuilder({ page })
     .withTags(WCAG_TAGS)
     .analyze();

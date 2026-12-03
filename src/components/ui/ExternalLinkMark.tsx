@@ -12,7 +12,8 @@ export function ExternalLinkMark() {
         fill="none"
         stroke="currentColor"
         strokeWidth="1.5"
-        className="size-3 shrink-0"
+        // An SVG is a block by default, which would break a link inside a sentence.
+        className="inline-block size-3 shrink-0"
       >
         <path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8" />
       </svg>
