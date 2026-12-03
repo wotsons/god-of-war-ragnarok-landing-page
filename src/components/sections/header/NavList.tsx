@@ -17,7 +17,7 @@ export function NavList({ className, onSelect }: NavListProps) {
           <a
             href={href}
             onClick={onSelect}
-            className="inline-flex min-h-11 items-center gap-2 font-heading text-button font-bold transition-colors hover:text-accent active:text-accent-active"
+            className="inline-flex min-h-11 items-center gap-2 link-grow font-heading text-button font-bold hover:text-accent active:text-accent-active"
           >
             {label}
             {isExternalHref(href) && <ExternalLinkMark />}

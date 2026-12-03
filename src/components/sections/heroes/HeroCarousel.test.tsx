@@ -1,72 +1,100 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { HeroCarousel } from "./HeroCarousel";
+import { heroes } from "@/content/heroes";
 
-/** jsdom has no layout: a 300px window over 900px of 300px cards. */
-const SIZES = { scrollWidth: 900, clientWidth: 300, offsetWidth: 300 };
+import { HeroCarousel, SLIDE_INTERVAL } from "./HeroCarousel";
 
+/** jsdom has no layout: cards 300px apart. */
 beforeEach(() => {
-  for (const [name, value] of Object.entries(SIZES)) {
-    Object.defineProperty(HTMLElement.prototype, name, {
-      configurable: true,
-      get: () => value,
-    });
-  }
+  vi.useFakeTimers();
+  Object.defineProperty(HTMLElement.prototype, "offsetLeft", {
+    configurable: true,
+    get(this: HTMLElement) {
+      return [...(this.parentElement?.children ?? [])].indexOf(this) * 300;
+    },
+  });
   Element.prototype.scrollBy = vi.fn();
 });
 
 afterEach(() => {
-  for (const name of Object.keys(SIZES)) {
-    Reflect.deleteProperty(HTMLElement.prototype, name);
-  }
+  vi.useRealTimers();
+  vi.restoreAllMocks();
+  Reflect.deleteProperty(HTMLElement.prototype, "offsetLeft");
 });
 
-function renderCarousel() {
-  render(
-    <HeroCarousel>
-      <li>Kratos</li>
-    </HeroCarousel>,
-  );
+const scroller = () => screen.getByRole("group", { name: "Lista de heróis" });
+const button = (name: string) => screen.getByRole("button", { name });
+const wait = (slides = 1) =>
+  act(() => vi.advanceTimersByTime(SLIDE_INTERVAL * slides));
 
-  return {
-    scroller: screen.getByRole("group", { name: "Lista de heróis" }),
-    previous: screen.getByRole("button", { name: "Herói anterior" }),
-    next: screen.getByRole("button", { name: "Próximo herói" }),
-  };
-}
+describe("HeroCarousel", () => {
+  it("repeats the list around itself without repeating it to readers", () => {
+    const { container } = render(<HeroCarousel heroes={heroes} />);
 
-describe("HeroCarousel with content off screen", () => {
-  it("makes the scroller focusable and starts at the first card", () => {
-    const { scroller, previous, next } = renderCarousel();
-
-    expect(scroller).toHaveAttribute("tabindex", "0");
-    expect(previous).toHaveAttribute("aria-disabled", "true");
-    expect(next).toHaveAttribute("aria-disabled", "false");
+    expect(container.querySelectorAll("li")).toHaveLength(12);
+    expect(screen.getAllByRole("listitem")).toHaveLength(4);
+    expect(scroller().scrollLeft).toBe(1200);
   });
 
-  it("moves one card at a time and ignores the arrow at the end", async () => {
-    const { next, previous } = renderCarousel();
+  it("advances one card at each interval", () => {
+    render(<HeroCarousel heroes={heroes} />);
 
-    await userEvent.click(previous);
-    await userEvent.click(next);
+    wait(2);
 
-    expect(Element.prototype.scrollBy).toHaveBeenCalledExactlyOnceWith({
+    expect(Element.prototype.scrollBy).toHaveBeenCalledTimes(2);
+    expect(Element.prototype.scrollBy).toHaveBeenLastCalledWith({
       left: 300,
       behavior: "smooth",
     });
   });
 
-  it("disables the next arrow at the last card", () => {
-    const { scroller, previous, next } = renderCarousel();
+  it("stops with the pause button and resumes with it", () => {
+    render(<HeroCarousel heroes={heroes} />);
 
-    act(() => {
-      scroller.scrollLeft = 600;
-      fireEvent.scroll(scroller);
+    fireEvent.click(button("Pausar slide"));
+    wait(2);
+    expect(Element.prototype.scrollBy).not.toHaveBeenCalled();
+
+    fireEvent.click(button("Reproduzir slide"));
+    wait();
+    expect(Element.prototype.scrollBy).toHaveBeenCalledOnce();
+  });
+
+  it("waits while the pointer or the focus is on the list", () => {
+    render(<HeroCarousel heroes={heroes} />);
+
+    fireEvent.pointerEnter(scroller());
+    wait();
+    fireEvent.pointerLeave(scroller());
+    fireEvent.focus(scroller());
+    wait();
+
+    expect(Element.prototype.scrollBy).not.toHaveBeenCalled();
+  });
+
+  it("starts paused under reduced motion", () => {
+    vi.spyOn(window, "matchMedia").mockReturnValue({
+      matches: true,
+      addEventListener: () => {},
+      removeEventListener: () => {},
+    } as unknown as MediaQueryList);
+    render(<HeroCarousel heroes={heroes} />);
+
+    wait(2);
+
+    expect(button("Reproduzir slide")).toBeInTheDocument();
+    expect(Element.prototype.scrollBy).not.toHaveBeenCalled();
+  });
+
+  it("moves with the arrows in both directions, without ends", () => {
+    render(<HeroCarousel heroes={heroes} />);
+
+    fireEvent.click(button("Herói anterior"));
+
+    expect(Element.prototype.scrollBy).toHaveBeenCalledWith({
+      left: -300,
+      behavior: "smooth",
     });
-
-    expect(next).toHaveAttribute("aria-disabled", "true");
-    expect(previous).toHaveAttribute("aria-disabled", "false");
   });
 });

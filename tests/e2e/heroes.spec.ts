@@ -6,15 +6,28 @@ const carousel = (page: Page) => ({
   scroller: page.getByRole("group", { name: "Lista de heróis" }),
   previous: page.getByRole("button", { name: "Herói anterior" }),
   next: page.getByRole("button", { name: "Próximo herói" }),
-  card: (name: string) =>
-    page.locator("#herois").getByRole("listitem").filter({ hasText: name }),
+  pause: page.getByRole("button", { name: "Pausar slide" }),
+  play: page.getByRole("button", { name: "Reproduzir slide" }),
 });
 
-const scrollLeft = (page: Page) =>
-  carousel(page).scroller.evaluate((element) => element.scrollLeft);
+/** Name of the resting card: centred on phones, first on the left otherwise. */
+const leading = (page: Page) =>
+  carousel(page).scroller.evaluate((element) => {
+    const list = element.getBoundingClientRect();
+    const centred = window.innerWidth < 768;
+    const card = [...element.querySelectorAll("li")].find((item) => {
+      const box = item.getBoundingClientRect();
+      const inset = centred ? (list.width - box.width) / 2 : 0;
+      return Math.abs(box.left - list.left - inset) < 2;
+    });
+    return card?.textContent ?? "";
+  });
 
 test.beforeEach(async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/", { waitUntil: "networkidle" });
+  // Wait for the repeats, which arrive with hydration.
+  await expect(page.locator("#herois li")).toHaveCount(12);
+  await carousel(page).scroller.scrollIntoViewIfNeeded();
 });
 
 test("is where 'Saiba mais' leads", async ({ page }) => {
@@ -26,104 +39,67 @@ test("is where 'Saiba mais' leads", async ({ page }) => {
   ).toBeInViewport();
 });
 
-test.describe("with cards off screen", () => {
-  test.skip(({ viewport }) => viewport!.width >= 1280, "every card fits");
+test("goes round endlessly with the next button", async ({ page }) => {
+  await expect.poll(() => leading(page)).toBe("Kratos");
 
-  test("shows one card and part of the next", async ({ page }) => {
-    const { card } = carousel(page);
-    await card("Kratos").scrollIntoViewIfNeeded();
+  for (let step = 1; step <= 9; step += 1) {
+    await carousel(page).next.click();
+    await expect.poll(() => leading(page)).toBe(NAMES[step % 4]);
+    // Time for the unseen jump back to the middle copy.
+    await page.waitForTimeout(200);
+  }
+});
 
-    await expect(card("Kratos")).toBeInViewport({ ratio: 0.99 });
-    await expect(card("Atreus")).toBeInViewport();
-    await expect(card("Atreus")).not.toBeInViewport({ ratio: 0.5 });
-  });
+test("goes round backwards too", async ({ page }) => {
+  for (const name of ["Angrboda", "Freya", "Atreus", "Kratos", "Angrboda"]) {
+    await carousel(page).previous.click();
+    await expect.poll(() => leading(page)).toBe(name);
+    await page.waitForTimeout(200);
+  }
+});
 
-  test("reaches both ends with the arrow keys", async ({ page }) => {
-    const { scroller, next, previous, card } = carousel(page);
-    await scroller.focus();
-    await expect(scroller).toHaveCSS("outline-style", "solid");
+test("scrolls with the arrow keys", async ({ page }) => {
+  await carousel(page).scroller.focus();
+  await expect(carousel(page).scroller).toHaveCSS("outline-style", "solid");
 
-    await expect(async () => {
-      await page.keyboard.press("ArrowRight");
-      await expect(next).toHaveAttribute("aria-disabled", "true", {
-        timeout: 500,
-      });
-    }).toPass();
-    await expect(card("Angrboda")).toBeInViewport({ ratio: 0.99 });
+  await page.keyboard.press("ArrowRight");
 
-    await expect(async () => {
-      await page.keyboard.press("ArrowLeft");
-      await expect(previous).toHaveAttribute("aria-disabled", "true", {
-        timeout: 500,
-      });
-    }).toPass();
-  });
+  await expect.poll(() => leading(page)).toBe("Atreus");
+});
 
-  test("is reached by Tab, followed by the arrow buttons", async ({ page }) => {
-    const { scroller, previous, next } = carousel(page);
-    // The list only joins the tab order once hydrated.
-    await expect(scroller).toHaveAttribute("tabindex", "0");
-    await page.getByRole("link", { name: "Saiba mais", exact: true }).focus();
-    await page.keyboard.press("Tab"); // trailer
-    for (const target of [scroller, previous, next]) {
-      await page.keyboard.press("Tab");
-      await expect(target).toBeFocused();
-    }
-  });
+test("stays still under reduced motion until asked to play", async ({
+  page,
+}) => {
+  await page.waitForTimeout(4500);
+  expect(await leading(page)).toBe("Kratos");
 
-  test("walks to the last card with the next button", async ({ page }) => {
-    const { next, previous, card } = carousel(page);
-    await expect(previous).toHaveAttribute("aria-disabled", "true");
-    await next.focus();
+  await carousel(page).play.click();
+  await page.mouse.move(0, 0);
 
-    await expect(async () => {
-      const before = await scrollLeft(page);
-      await page.keyboard.press("Enter");
-      await expect
-        .poll(() => scrollLeft(page), { timeout: 1000 })
-        .toBeGreaterThan(before);
-      await expect(next).toHaveAttribute("aria-disabled", "true", {
-        timeout: 1000,
-      });
-    }).toPass();
+  await expect.poll(() => leading(page), { timeout: 6000 }).toBe("Atreus");
+});
 
-    // Only the sideways position matters: focusing the button below the list
-    // may leave the top of the card above the window.
-    await card("Angrboda").scrollIntoViewIfNeeded();
-    await expect(card("Angrboda")).toBeInViewport({ ratio: 0.99 });
-    // The focus must survive the button becoming unavailable.
-    await expect(next).toBeFocused();
+test("offers controls of at least 44px", async ({ page }) => {
+  const { previous, play, next } = carousel(page);
 
-    await previous.click();
-    await expect(next).toHaveAttribute("aria-disabled", "false");
-  });
+  for (const button of [previous, play, next]) {
+    const box = (await button.boundingBox())!;
+    expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(44);
+  }
+});
 
-  test("offers arrows of at least 44px", async ({ page }) => {
-    for (const button of [carousel(page).previous, carousel(page).next]) {
-      const box = (await button.boundingBox())!;
-      expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(44);
-    }
-  });
+test.describe("with motion allowed", () => {
+  test.use({ contextOptions: { reducedMotion: "no-preference" } });
 
-  test("jumps without animation under reduced motion", async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: "reduce" });
-    await carousel(page).next.scrollIntoViewIfNeeded();
+  test("slides by itself until paused", async ({ page }) => {
+    await page.mouse.move(0, 0);
+    await expect.poll(() => leading(page), { timeout: 7000 }).toBe("Atreus");
 
-    // Read in the same task as the click: a smooth scroll would not have moved.
-    const moved = await carousel(page).next.evaluate((button) => {
-      (button as HTMLButtonElement).click();
-      return document.getElementById(button.getAttribute("aria-controls")!)!
-        .scrollLeft;
-    });
+    await carousel(page).pause.click();
+    await page.mouse.move(0, 0);
+    await page.waitForTimeout(5000);
 
-    expect(moved).toBeGreaterThan(0);
-  });
-
-  test("never scrolls by itself", async ({ page }) => {
-    await carousel(page).scroller.scrollIntoViewIfNeeded();
-    await page.waitForTimeout(3000);
-
-    expect(await scrollLeft(page)).toBe(0);
+    expect(await leading(page)).toBe("Atreus");
   });
 });
 
@@ -136,8 +112,7 @@ test.describe("on a touch screen", () => {
   test.skip(({ viewport }) => viewport!.width >= 1280, "runs once");
 
   test("scrolls by swiping and shows the cards lit", async ({ page }) => {
-    const { scroller, card } = carousel(page);
-    await scroller.scrollIntoViewIfNeeded();
+    const { scroller } = carousel(page);
     const box = (await scroller.boundingBox())!;
     // Raw touch events: Chromium's synthetic scroll gesture does nothing
     // in headless mode.
@@ -156,51 +131,45 @@ test.describe("on a touch screen", () => {
     }
     await touch("touchEnd");
 
-    await expect.poll(() => scrollLeft(page)).toBeGreaterThan(0);
-    await expect(card("Atreus").locator("div[class*='bg-bg/50']")).toHaveCSS(
-      "opacity",
-      "0",
-    );
+    await expect.poll(() => leading(page)).not.toBe("Kratos");
+    await expect(
+      page.locator("#herois li div[class*='bg-bg/50']").first(),
+    ).toHaveCSS("opacity", "0");
+  });
+});
+
+test.describe("phone layout", () => {
+  test.skip(({ viewport }) => viewport!.width >= 768, "wide");
+
+  test("centres the hero, with its neighbours peeking", async ({ page }) => {
+    await expect.poll(() => leading(page)).toBe("Kratos");
+    const card = (await page
+      .locator("#herois li:not([aria-hidden])")
+      .first()
+      .boundingBox())!;
+
+    expect(card.x + card.width / 2).toBeCloseTo(390 / 2, 0);
+    expect(card.x).toBeGreaterThan(32);
   });
 });
 
 test.describe("desktop layout", () => {
-  test.skip(({ viewport }) => viewport!.width < 1280, "carousel");
+  test.skip(({ viewport }) => viewport!.width < 1280, "narrow");
 
-  test("matches the design measures at 1920px", async ({ page }) => {
-    const heading = (await page.locator("#herois h2").boundingBox())!;
-    expect(Math.round(heading.y)).toBe(1061);
+  test("shows three cards of the design size, centred", async ({ page }) => {
+    const box = (await carousel(page).scroller.boundingBox())!;
+    expect(Math.round(box.width)).toBe(3 * 368 + 2 * 16);
+    expect(box.x + box.width / 2).toBeCloseTo(960, 0);
 
-    for (const [index, name] of NAMES.entries()) {
-      const box = (await carousel(page).card(name).boundingBox())!;
-      expect([box.x, box.y, box.width, box.height].map(Math.round)).toEqual([
-        200 + index * (368 + 16),
-        1150,
-        368,
-        560,
-      ]);
-    }
-  });
-
-  test("hides the arrows and keeps the list out of the tab order", async ({
-    page,
-  }) => {
-    for (const width of [1280, 1920]) {
-      await page.setViewportSize({ width, height: 900 });
-      await expect(carousel(page).next).toBeHidden();
-      await expect(carousel(page).scroller).not.toHaveAttribute("tabindex");
-    }
-  });
-
-  test("brings the arrows back when the window shrinks", async ({ page }) => {
-    await page.setViewportSize({ width: 768, height: 900 });
-
-    await expect(carousel(page).next).toBeVisible();
-    await expect(carousel(page).scroller).toHaveAttribute("tabindex", "0");
+    const card = (await page
+      .locator("#herois li:not([aria-hidden])")
+      .first()
+      .boundingBox())!;
+    expect([card.width, card.height].map(Math.round)).toEqual([368, 560]);
   });
 
   test("lights up the hovered card with an accent border", async ({ page }) => {
-    const card = carousel(page).card("Freya");
+    const card = page.locator("#herois li:not([aria-hidden])").nth(1);
     const veil = card.locator("div[class*='bg-bg/50']");
     const backdrop = card.locator("div[class*='bg-surface']");
     await expect(veil).toHaveCSS("opacity", "1");

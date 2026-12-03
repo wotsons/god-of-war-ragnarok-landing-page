@@ -16,7 +16,7 @@ Unaffiliated fan project built as a senior front-end portfolio piece. `SPEC.md` 
 
 - Code, comments, commits, ADRs and README are in English. Site copy and `SPEC.md` are in Brazilian Portuguese.
 - Use the corrected copy in `SPEC.md` section 6.7, not the text in Figma.
-- Server Components by default. `"use client"` only for menu, video, carousel and gallery.
+- Server Components by default. `"use client"` only for menu, video, carousel, gallery and the reveal observer.
 - No carousel or animation library without an ADR.
 - TypeScript stays on 6.x and ESLint on 9.x; see `docs/adr/0001-stack.md` before upgrading.
 

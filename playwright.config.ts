@@ -12,6 +12,9 @@ export default defineConfig({
   use: {
     baseURL: `http://localhost:${PORT}`,
     trace: "on-first-retry",
+    // Layout measures must not read elements mid-animation; the motion spec
+    // turns motion back on.
+    contextOptions: { reducedMotion: "reduce" },
   },
   projects: [
     {

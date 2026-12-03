@@ -3,7 +3,9 @@ import type { ComponentPropsWithoutRef } from "react";
 import { ExternalLinkMark, isExternalHref } from "./ExternalLinkMark";
 
 const BASE =
-  "inline-flex min-h-14 items-center justify-center gap-2 rounded-button px-8 py-3 text-center font-heading text-button font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-50";
+  "inline-flex min-h-14 items-center justify-center gap-2 rounded-button px-8 py-3 text-center font-heading text-button font-bold transition duration-(--duration-hover) ease-cinematic disabled:cursor-not-allowed disabled:opacity-50 motion-safe:not-disabled:hover:-translate-y-0.5 " +
+  // A band of light that crosses the button under the pointer.
+  "relative overflow-hidden after:pointer-events-none after:absolute after:inset-y-0 after:-left-1/2 after:w-1/2 after:-skew-x-12 after:bg-linear-to-r after:from-transparent after:via-text/35 after:to-transparent after:transition-[left] after:duration-700 motion-safe:not-disabled:hover:after:left-full";
 
 const VARIANTS = {
   primary:

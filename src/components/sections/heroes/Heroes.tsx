@@ -2,7 +2,6 @@ import { SectionTitle } from "@/components/ui/SectionTitle";
 import { heroes, heroesTitle } from "@/content/heroes";
 import { HEROES_ID } from "@/content/navigation";
 
-import { HeroCard } from "./HeroCard";
 import { HeroCarousel } from "./HeroCarousel";
 
 export function Heroes() {
@@ -18,11 +17,7 @@ export function Heroes() {
         <SectionTitle id={titleId} className="text-center">
           {heroesTitle}
         </SectionTitle>
-        <HeroCarousel>
-          {heroes.map((hero) => (
-            <HeroCard key={hero.name} {...hero} />
-          ))}
-        </HeroCarousel>
+        <HeroCarousel heroes={heroes} />
       </div>
     </section>
   );

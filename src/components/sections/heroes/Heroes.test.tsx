@@ -24,11 +24,10 @@ describe("Heroes", () => {
     ).toEqual(["Kratos", "Atreus", "Freya", "Angrboda"]);
   });
 
-  it("has nothing to click while every card fits", () => {
+  it("offers the slide controls and nothing to navigate to", () => {
     render(<Heroes />);
 
-    expect(screen.queryByRole("button")).not.toBeInTheDocument();
+    expect(screen.getAllByRole("button")).toHaveLength(3);
     expect(screen.queryByRole("link")).not.toBeInTheDocument();
-    expect(screen.getByRole("group")).not.toHaveAttribute("tabindex");
   });
 });

@@ -47,8 +47,14 @@ export function Footer() {
           className="mx-auto h-auto w-full max-w-130"
         />
 
-        <div className="grid grid-cols-2 gap-x-4 gap-y-12 md:grid-cols-[2fr_1fr_1fr] md:gap-x-8">
-          <div className="col-span-2 flex flex-col items-start gap-6 md:col-span-1">
+        <div
+          data-reveal-group
+          className="grid grid-cols-2 gap-x-4 gap-y-12 md:grid-cols-[2fr_1fr_1fr] md:gap-x-8"
+        >
+          <div
+            data-reveal
+            className="col-span-2 flex flex-col items-start gap-6 md:col-span-1"
+          >
             <Image
               src="/images/logo.png"
               alt="God of War Ragnarök"
@@ -62,7 +68,7 @@ export function Footer() {
           </div>
 
           {footerNav.map(({ title, links }) => (
-            <nav key={title} aria-label={title}>
+            <nav key={title} aria-label={title} data-reveal>
               <p
                 aria-hidden="true"
                 className="mb-3 font-heading text-button font-bold tracking-widest text-accent uppercase"
@@ -74,7 +80,7 @@ export function Footer() {
                   <li key={link.href}>
                     <FooterLink
                       {...link}
-                      className="inline-flex min-h-11 items-center"
+                      className="inline-flex min-h-11 items-center link-grow"
                     />
                   </li>
                 ))}

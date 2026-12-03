@@ -4,6 +4,7 @@ import { Hero } from "@/components/sections/hero/Hero";
 import { Heroes } from "@/components/sections/heroes/Heroes";
 import { Realm } from "@/components/sections/realm/Realm";
 import { Weapons } from "@/components/sections/weapons/Weapons";
+import { RevealObserver } from "@/components/ui/RevealObserver";
 import { MAIN_CONTENT_ID } from "@/content/navigation";
 
 export default function Home() {
@@ -22,6 +23,7 @@ export default function Home() {
         <Weapons />
       </main>
       <Footer />
+      <RevealObserver />
     </>
   );
 }
