@@ -269,3 +269,18 @@ function expectNear(
     expect(Math.abs(actual[key]! - value), key).toBeLessThanOrEqual(2);
   }
 }
+
+test("cannot be scrolled sideways by its bleeding artwork", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 768, height: 900 });
+  await page.goto("/", { waitUntil: "networkidle" });
+
+  const scrolled = await page.locator("#hero-title").evaluate((title) => {
+    const section = title.closest("section")!;
+    section.scrollLeft = 100;
+    return section.scrollLeft;
+  });
+
+  expect(scrolled).toBe(0);
+});

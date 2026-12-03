@@ -7,7 +7,8 @@
 .section {
   position: relative;
   isolation: isolate;
-  overflow: hidden;
+  /* Not `hidden`, which would let the bleeding artwork scroll the section. */
+  overflow: clip;
 }
 
 .canvas {
