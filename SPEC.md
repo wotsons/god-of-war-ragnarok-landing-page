@@ -51,7 +51,7 @@ Versões publicadas no npm em 2026-12-01.
 ### Diretrizes de arquitetura
 
 - Página gerada estaticamente.
-- Server Components por padrão; `"use client"` só no menu, vídeo, carrossel e galeria.
+- Server Components por padrão; `"use client"` só no menu, vídeo, carrossel, galeria e observador de entrada.
 - Conteúdo (textos, heróis, armas) em arquivos tipados, separado dos componentes.
 - Nenhuma biblioteca de carrossel ou animação sem ADR que justifique.
 
@@ -115,13 +115,17 @@ O design não define estas regras; são decisões deste projeto.
 
 | Estado       | Regra                                                          |
 | ------------ | -------------------------------------------------------------- |
-| Hover        | Mudança discreta de cor                                        |
+| Hover        | Resposta marcante, com o mesmo efeito no foco por teclado      |
 | Clique       | Tom um pouco mais escuro que o do hover                        |
 | Foco         | Contorno de 2 px em `--color-text`, afastado 2 px, bem visível |
 | Desabilitado | Opacidade reduzida, sem hover                                  |
 
-- Apenas transições sutis (150 a 200 ms) de cor, opacidade e posição, em CSS, sem biblioteca.
-- Com `prefers-reduced-motion`, as transições são desativadas.
+- Animações cinematográficas em CSS, sem biblioteca ([ADR 2](docs/adr/0002-motion.md)): hover de 400 ms, entradas de 900 ms, sequência de 120 ms.
+- Entrada: o hero anima ao carregar; as demais seções, na primeira vez que aparecem na rolagem.
+- Hover: herói cresce e brilha, arma ganha escala e luz, miniatura dá zoom, botão tem faixa de luz, links ganham sublinhado. Efeitos de hover só em telas com hover.
+- Só `transform`, `opacity` e `clip-path` em entradas; nada que mude o layout. O título, o fundo e a arte do hero nunca começam invisíveis.
+- Sem JavaScript ou com `prefers-reduced-motion`, o conteúdo aparece parado e visível, sem transições.
+- Movimento contínuo por mais de 5 s precisa de botão de pausa.
 
 ## 5. Responsivo
 
