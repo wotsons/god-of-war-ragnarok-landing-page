@@ -53,6 +53,9 @@
 }
 
 .video {
+  position: relative;
+  /* Above the snow. */
+  z-index: 1;
   width: 100%;
   max-width: 31rem;
 }
@@ -181,5 +184,41 @@
 @keyframes settle {
   from {
     scale: 1.08;
+  }
+}
+
+/*
+ * Parallax: while the page scrolls, the backdrop and the artwork lag behind the
+ * text, the farther one more. Still where scroll timelines are unsupported.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .backdrop,
+    .art {
+      animation: lag linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+
+    .backdrop {
+      --lag: 12rem;
+    }
+
+    .art {
+      --lag: 5rem;
+    }
+  }
+}
+
+@keyframes lag {
+  to {
+    translate: 0 var(--lag);
+  }
+}
+
+/* Below desktop the fade also covers the video, which now has a `z-index`. */
+@media (max-width: 79.99rem) {
+  .section::after {
+    z-index: 1;
   }
 }

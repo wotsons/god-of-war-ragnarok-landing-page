@@ -29,3 +29,7 @@ is still below the window, so the page works without JavaScript.
   In the Firefox and WebKit builds of the tests they close at once; that is accepted as an enhancement.
 - Scroll linked effects will rely on CSS scroll timelines and stay still where unsupported.
 - If the result is not convincing, revisit this record with the measured cost of a library.
+- The hero atmosphere (snow, fog, parallax) is CSS too. It animates `translate` only, and parallax uses
+  a scroll timeline where supported.
+- The snow and fog have no pause control, by the owner's choice. This fails WCAG 2.2.2 (Pause, Stop,
+  Hide, level A) for people who do not set reduced motion; axe does not detect it.

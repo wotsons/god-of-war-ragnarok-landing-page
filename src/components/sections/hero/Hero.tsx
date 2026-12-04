@@ -11,6 +11,7 @@ import {
 import { buyLink } from "@/content/navigation";
 
 import styles from "./Hero.module.css";
+import { HeroAtmosphere } from "./HeroAtmosphere";
 import { VideoTrailer } from "./VideoTrailer";
 
 /** Tailwind's `md` breakpoint, where the full artwork replaces the crop. */
@@ -47,7 +48,7 @@ export function Hero() {
         fill
         sizes="100vw"
         preload
-        className="object-cover"
+        className={`${styles.backdrop} object-cover`}
       />
 
       <div className={styles.canvas}>
@@ -78,6 +79,8 @@ export function Hero() {
           <VideoTrailer className={styles.video} />
         </div>
       </div>
+
+      <HeroAtmosphere />
     </section>
   );
 }
