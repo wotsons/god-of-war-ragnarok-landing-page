@@ -1,3 +1,4 @@
+import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
 
 test.use({ contextOptions: { reducedMotion: "no-preference" } });
@@ -201,4 +202,61 @@ test("fades the media dialogs in and out", async ({ page, browserName }) => {
     await expect(leaving.locator("img")).toBeVisible({ timeout: 100 });
   }
   await expect(leaving).toBeHidden();
+});
+
+test.describe("hero atmosphere", () => {
+  const layers = "[data-atmosphere]";
+  const states = (page: Page) =>
+    page
+      .locator(layers)
+      .evaluateAll((items) =>
+        items.map((item) => getComputedStyle(item).animationPlayState),
+      );
+
+  test("snows until paused from the keyboard", async ({ page }) => {
+    await page.goto("/", { waitUntil: "networkidle" });
+    const pause = page.getByRole("checkbox", { name: "Pausar atmosfera" });
+
+    expect(await states(page)).toEqual(["running", "running", "running"]);
+    await pause.focus();
+    await page.keyboard.press("Space");
+
+    await expect(pause).toBeChecked();
+    expect(await states(page)).toEqual(["paused", "paused", "paused"]);
+  });
+
+  test("lets the artwork lag behind while scrolling", async ({ page }) => {
+    await page.goto("/", { waitUntil: "networkidle" });
+    const supported = await page.evaluate(() =>
+      CSS.supports("animation-timeline: scroll()"),
+    );
+    test.skip(!supported, "no scroll timelines: the artwork stays still");
+    const art = page.locator("picture").first();
+
+    await page.evaluate(() =>
+      window.scrollTo({ top: 300, behavior: "instant" }),
+    );
+
+    await expect(art).not.toHaveCSS("translate", /^(none|0px)$/);
+  });
+
+  test("is absent under reduced motion", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/");
+
+    await expect(page.locator(layers).first()).toBeHidden();
+    await expect(
+      page.getByRole("checkbox", { name: "Pausar atmosfera" }),
+    ).toHaveCount(0);
+  });
+
+  test("keeps the page free of accessibility violations", async ({ page }) => {
+    await page.goto("/", { waitUntil: "networkidle" });
+
+    const { violations } = await new AxeBuilder({ page })
+      .include('section[aria-labelledby="hero-title"]')
+      .analyze();
+
+    expect(violations).toEqual([]);
+  });
 });

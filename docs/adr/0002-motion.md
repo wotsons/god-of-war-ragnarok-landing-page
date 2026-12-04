@@ -29,3 +29,6 @@ is still below the window, so the page works without JavaScript.
   In the Firefox and WebKit builds of the tests they close at once; that is accepted as an enhancement.
 - Scroll linked effects will rely on CSS scroll timelines and stay still where unsupported.
 - If the result is not convincing, revisit this record with the measured cost of a library.
+- The hero atmosphere (snow, fog, parallax) is CSS too. It animates `translate` only, parallax uses a
+  scroll timeline where supported, and a native checkbox read by `:has()` pauses it (WCAG 2.2.2). The
+  choice is not remembered.
