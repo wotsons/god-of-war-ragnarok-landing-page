@@ -181,3 +181,24 @@ test("slides the mobile menu in", async ({ page }) => {
   await expect(panel).toHaveCSS("transition-duration", "0.4s");
   await expect(panel).toHaveCSS("opacity", "1");
 });
+
+test("fades the media dialogs in and out", async ({ page, browserName }) => {
+  await page.goto("/", { waitUntil: "networkidle" });
+
+  await page
+    .getByRole("button", { name: /^Ampliar/ })
+    .first()
+    .click();
+  const dialog = page.locator("dialog[open]");
+  await expect(dialog).toHaveCSS("transition-duration", "0.4s");
+  await expect(dialog).toHaveCSS("opacity", "1");
+
+  const leaving = page.locator("#reino-nordico dialog");
+  await page.keyboard.press("Escape");
+  // Still on screen, with its picture, while it fades. Only Chromium animates a
+  // closing dialog; the others hide it at once.
+  if (browserName === "chromium") {
+    await expect(leaving.locator("img")).toBeVisible({ timeout: 100 });
+  }
+  await expect(leaving).toBeHidden();
+});

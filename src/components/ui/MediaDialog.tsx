@@ -30,7 +30,9 @@ export function MediaDialog({
       open={open}
       onClose={onClose}
       aria-label={title}
-      className="m-auto w-full max-w-[min(64rem,calc((100dvh-8rem)*16/9))] flex-col gap-2 bg-bg p-2 text-text backdrop:bg-bg/90 open:flex"
+      // Fades and grows in, and out again. Fixed by hand because a browser
+      // without `overlay` drops it from the top layer while it is leaving.
+      className="fixed inset-0 z-50 m-auto h-fit w-full max-w-[min(64rem,calc((100dvh-8rem)*16/9))] scale-95 flex-col gap-2 bg-bg p-2 text-text opacity-0 transition-[scale,opacity,display,overlay] transition-discrete duration-(--duration-hover) ease-cinematic backdrop:bg-bg/90 backdrop:opacity-0 backdrop:transition-[opacity,display,overlay] backdrop:transition-discrete backdrop:duration-(--duration-hover) open:flex open:scale-100 open:opacity-100 open:backdrop:opacity-100 starting:open:scale-95 starting:open:opacity-0 starting:open:backdrop:opacity-0"
     >
       <IconButton
         icon="close"
@@ -38,7 +40,8 @@ export function MediaDialog({
         className="self-end"
         onClick={onClose}
       />
-      {children}
+      {/* Keeps its size while leaving, when the player is already gone. */}
+      <div className="aspect-video w-full">{children}</div>
     </Dialog>
   );
 }
