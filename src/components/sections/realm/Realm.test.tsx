@@ -26,7 +26,7 @@ describe("Realm", () => {
     );
   });
 
-  it("renders the large picture only while the dialog is open", async () => {
+  it("renders the large picture only once chosen, and keeps it to leave", async () => {
     const user = userEvent.setup();
     render(<Realm />);
     expect(
@@ -41,8 +41,8 @@ describe("Realm", () => {
 
     await user.click(screen.getByRole("button", { name: "Fechar imagem" }));
 
-    expect(
-      screen.queryByRole("img", { name: DESCRIPTION }),
-    ).not.toBeInTheDocument();
+    // Closed, so out of reach, but still there for the fade.
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(screen.getByAltText(DESCRIPTION)).toBeInTheDocument();
   });
 });

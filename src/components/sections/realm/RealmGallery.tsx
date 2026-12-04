@@ -7,11 +7,13 @@ import { MediaDialog } from "@/components/ui/MediaDialog";
 import { REALM_SHOT_SIZE, type RealmShot, realmShots } from "@/content/realm";
 
 /**
- * Three thumbnails that open the picture in a dialog. The large version is only
- * rendered, and therefore requested, while the dialog is open.
+ * Three thumbnails that open the picture in a dialog. A large version is only
+ * rendered, and therefore requested, once its thumbnail is chosen.
  */
 export function RealmGallery({ className }: { className?: string }) {
+  // The last picture stays after closing, so the dialog does not leave empty.
   const [shot, setShot] = useState<RealmShot | null>(null);
+  const [open, setOpen] = useState(false);
 
   return (
     <div className={className}>
@@ -24,7 +26,10 @@ export function RealmGallery({ className }: { className?: string }) {
             <button
               type="button"
               aria-haspopup="dialog"
-              onClick={() => setShot(item)}
+              onClick={() => {
+                setShot(item);
+                setOpen(true);
+              }}
               // Opaque, so the boat art does not show through a dimmed picture.
               className="group relative block aspect-video w-full overflow-hidden rounded bg-bg"
             >
@@ -44,8 +49,8 @@ export function RealmGallery({ className }: { className?: string }) {
       </ul>
 
       <MediaDialog
-        open={shot !== null}
-        onClose={() => setShot(null)}
+        open={open}
+        onClose={() => setOpen(false)}
         title={shot?.description ?? ""}
         closeLabel="Fechar imagem"
       >

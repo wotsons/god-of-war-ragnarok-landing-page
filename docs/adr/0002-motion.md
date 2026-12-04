@@ -24,6 +24,8 @@ is still below the window, so the page works without JavaScript.
 
 ## Consequences
 
-- Entrances play once; there is no exit animation.
+- Entrances play once; there is no exit animation for them.
+- The menu and the media dialogs transition with `@starting-style` and `transition-behavior: allow-discrete`.
+  In the Firefox and WebKit builds of the tests they close at once; that is accepted as an enhancement.
 - Scroll linked effects will rely on CSS scroll timelines and stay still where unsupported.
 - If the result is not convincing, revisit this record with the measured cost of a library.
