@@ -206,23 +206,13 @@ test("fades the media dialogs in and out", async ({ page, browserName }) => {
 
 test.describe("hero atmosphere", () => {
   const layers = "[data-atmosphere]";
-  const states = (page: Page) =>
-    page
-      .locator(layers)
-      .evaluateAll((items) =>
-        items.map((item) => getComputedStyle(item).animationPlayState),
-      );
-
-  test("snows until paused from the keyboard", async ({ page }) => {
+  test("snows and drifts", async ({ page }) => {
     await page.goto("/", { waitUntil: "networkidle" });
-    const pause = page.getByRole("checkbox", { name: "Pausar atmosfera" });
 
-    expect(await states(page)).toEqual(["running", "running", "running"]);
-    await pause.focus();
-    await page.keyboard.press("Space");
-
-    await expect(pause).toBeChecked();
-    expect(await states(page)).toEqual(["paused", "paused", "paused"]);
+    for (const layer of await page.locator(layers).all()) {
+      await expect(layer).toBeVisible();
+      await expect(layer).toHaveCSS("animation-play-state", "running");
+    }
   });
 
   test("lets the artwork lag behind while scrolling", async ({ page }) => {
@@ -245,9 +235,6 @@ test.describe("hero atmosphere", () => {
     await page.goto("/");
 
     await expect(page.locator(layers).first()).toBeHidden();
-    await expect(
-      page.getByRole("checkbox", { name: "Pausar atmosfera" }),
-    ).toHaveCount(0);
   });
 
   test("keeps the page free of accessibility violations", async ({ page }) => {

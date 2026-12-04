@@ -41,6 +41,7 @@ The code was written with Claude Code, with the specification as the contract, a
 
 ## Limitations
 
+- The snow and fog on the hero cannot be paused, which fails WCAG 2.2.2; they are absent under reduced motion ([ADR 2](docs/adr/0002-motion.md)).
 - The [manual tests](docs/manual-tests.md) (screen reader, real phone, Edge, Safari) are not done. Automated accessibility checks do not replace them.
 - Playwright's WebKit is not Safari.
 - There is no field data, so INP is unknown.

@@ -161,7 +161,7 @@ Título, texto, "Compre Agora", "Saiba mais", arte dos personagens e vídeo (496
 
 - Mobile: texto, botões, vídeo; arte como fundo, com recorte próprio.
 - Vídeo em fachada: miniatura local e botão; o player só carrega após o clique, em um diálogo.
-- Atmosfera (decisão deste projeto): neve, névoa e parallax, só em CSS, com botão "Pausar atmosfera"; ausente com `prefers-reduced-motion`.
+- Atmosfera (decisão deste projeto): neve, névoa e parallax, só em CSS; ausente com `prefers-reduced-motion`. Sem controle de pausa, por escolha do dono do projeto: é uma exceção conhecida à WCAG 2.2.2 (nível A).
 
 Aceite:
 
